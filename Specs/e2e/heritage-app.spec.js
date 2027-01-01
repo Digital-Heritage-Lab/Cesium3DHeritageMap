@@ -50,13 +50,12 @@ test.describe("3D Heritage Map app", () => {
     await expect(page.locator(".cesium-widget-errorPanel")).toHaveCount(0);
   });
 
-  test("opens filter, story map and basemap panels one at a time", async ({
-    page,
-  }) => {
+  test("opens the panels of the left dock one at a time", async ({ page }) => {
     const panels = [
       ["#openOptionsBox", "#optionsBox"],
       ["#openStoryMapBox", "#storyMapBox"],
       ["#openBaseMapBox", "#baseMapBox"],
+      ["#openZeitreiseBox", "#zeitreiseBox"],
     ];
     for (const [button, panel] of panels) {
       await page.locator(button).click();
@@ -159,6 +158,32 @@ test.describe("3D Heritage Map app", () => {
       await page.locator("#closeAiChatPanel").click();
       await page.locator("#openInfoBox").click();
       await expect(page.locator("body")).not.toHaveClass(/info-beside-chat/);
+    });
+  }
+
+  for (const epoch of ["1850", "roemisch"]) {
+    test(`Zeitreise shows the 3D model "${epoch}" and returns to today`, async ({
+      page,
+    }) => {
+      // The historical maps are an external service of the city of Cologne.
+      await page.route("https://geoportal.stadt-koeln.de/**", (route) =>
+        route.abort()
+      );
+      const button = (name) =>
+        page.locator(`#zrEpochen button[data-zeit="${name}"]`);
+
+      await page.locator("#openZeitreiseBox").click();
+      await expect(button("heute")).toHaveAttribute("aria-pressed", "true");
+
+      const model = page.waitForResponse(/Zeitreise\/[^/]+\.glb/);
+      await button(epoch).click();
+      expect((await model).ok()).toBe(true);
+      await expect(button(epoch)).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#zrStatus")).toBeEmpty({ timeout: 30000 });
+
+      await button("heute").click();
+      await expect(button("heute")).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#zrStatus")).toBeEmpty();
     });
   }
 
