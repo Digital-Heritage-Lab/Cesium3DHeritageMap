@@ -209,17 +209,18 @@ test.describe("3D Heritage Map app", () => {
             "GeoAI and info": rect("#uiDockRight"),
             search: rect(".cesium-viewer-geocoderContainer"),
             home: rect(".cesium-home-button"),
-            // "Support the project" button that digitalheritagelab.com shows
-            // on top of the embedded app.
+            // Clickable area of the "Support the project" button that
+            // digitalheritagelab.com shows on top of the embedded app. It is
+            // higher than the visible image.
             support: {
-              left: window.innerWidth - 352,
+              left: window.innerWidth - 353,
               right: window.innerWidth - 150,
-              top: window.innerHeight - 52,
+              top: window.innerHeight - 77,
               bottom: window.innerHeight - 12,
             },
           };
           const found = [];
-          for (const id of ["infoBox", "aiChatPanel"]) {
+          for (const id of ["infoBox", "aiChatPanel", "uiDockRight"]) {
             // A closed panel has an empty box and covers nothing.
             const panel = document.getElementById(id)?.getBoundingClientRect();
             if (!panel?.width) {
@@ -227,6 +228,7 @@ test.describe("3D Heritage Map app", () => {
             }
             for (const [name, box] of Object.entries(buttons)) {
               if (
+                !(id === "uiDockRight" && name === "GeoAI and info") &&
                 panel.left < box.right &&
                 box.left < panel.right &&
                 panel.top < box.bottom &&
@@ -254,6 +256,38 @@ test.describe("3D Heritage Map app", () => {
       await expectMonumentInfo(page, "0690", "Jan Wellem");
       await fillInfoPanel();
       await expect.poll(problems).toEqual([]);
+    });
+  }
+
+  for (const [width, height] of [
+    [768, 1024],
+    [390, 844],
+    [375, 667],
+  ]) {
+    test(`panels of the left dock end above the buttons at ${width}x${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      for (const [button, panel] of [
+        ["openOptionsBox", "optionsBox"],
+        ["openStoryMapBox", "storyMapBox"],
+        ["openBaseMapBox", "baseMapBox"],
+        ["openZeitreiseBox", "zeitreiseBox"],
+      ]) {
+        await page.locator(`#${button}`).click();
+        await expect(page.locator(`#${panel}`)).toBeVisible();
+        await expect
+          .poll(() =>
+            page.evaluate(
+              (id) =>
+                document.getElementById("uiDockRight").getBoundingClientRect()
+                  .top -
+                document.getElementById(id).getBoundingClientRect().bottom,
+              panel
+            )
+          )
+          .toBeGreaterThanOrEqual(0);
+      }
     });
   }
 

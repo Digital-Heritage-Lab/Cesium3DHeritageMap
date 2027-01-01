@@ -328,11 +328,11 @@
         left: 12px;
         top: 152px;
         width: min(calc(100vw - 24px), 380px);
-        max-height: calc(100dvh - 268px);
+        max-height: calc(100dvh - 152px - var(--dock-right-space));
     }
 
     #zrTrennlinie span {
-        bottom: 120px;
+        bottom: var(--dock-right-space);
         max-width: 40vw;
     }
 }
