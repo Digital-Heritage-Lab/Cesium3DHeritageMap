@@ -863,6 +863,8 @@ body {
     :root {
         --spacing-lg: 12px;
         --spacing-xl: 20px;
+        /* Right dock with the free space below and above it */
+        --dock-right-space: 152px;
     }
 
     #uiDockLeft {
@@ -910,7 +912,8 @@ body {
     }
 
     .ui-dock-right {
-        bottom: 48px;
+        /* Above the support button of the embedding page */
+        bottom: 80px;
         right: 12px;
         flex-direction: row;
         width: auto;
@@ -928,7 +931,7 @@ body {
         top: 152px;
         width: min(calc(100vw - 24px), 380px);
         box-sizing: border-box;
-        max-height: calc(100dvh - 248px);
+        max-height: calc(100dvh - 152px - var(--dock-right-space));
         overflow-y: auto;
     }
 
@@ -936,7 +939,7 @@ body {
         right: var(--spacing-lg);
         top: 152px;
         width: min(calc(100vw - 24px), 380px);
-        max-height: calc(100dvh - 272px);
+        max-height: calc(100dvh - 152px - var(--dock-right-space));
     }
 }
 

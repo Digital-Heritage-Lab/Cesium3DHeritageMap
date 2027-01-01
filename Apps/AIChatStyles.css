@@ -32,8 +32,8 @@
         width: 90vw;
         right: 5vw;
         height: 68vh;
-        max-height: calc(100dvh - 272px);
-        bottom: 120px;
+        max-height: calc(100dvh - 152px - var(--dock-right-space));
+        bottom: var(--dock-right-space);
     }
 }
 
@@ -363,9 +363,9 @@
     #aiChatPanel {
         width: calc(100vw - 24px);
         right: 12px;
-        bottom: 120px;
+        bottom: var(--dock-right-space);
         height: 70vh;
-        max-height: calc(100dvh - 272px);
+        max-height: calc(100dvh - 152px - var(--dock-right-space));
         border-radius: 16px;
     }
 
@@ -408,7 +408,7 @@
         right: auto;
         width: min(400px, calc(var(--panels-width) - var(--chat-width)));
         /* Leaves room for the support button of the embedding page */
-        max-height: calc(100vh - 80px - 60px);
+        max-height: calc(100vh - 80px - 80px);
     }
 }
 
@@ -416,7 +416,7 @@
 @media (max-width: 768px) {
     body.info-beside-chat {
         /* Window height without top dock, bottom dock and gap */
-        --panels-height: calc(100dvh - 152px - 120px - 12px);
+        --panels-height: calc(100dvh - 152px - var(--dock-right-space) - 12px);
     }
 
     body.info-beside-chat #infoBox {

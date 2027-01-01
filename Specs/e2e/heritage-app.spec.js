@@ -209,17 +209,18 @@ test.describe("3D Heritage Map app", () => {
             "GeoAI and info": rect("#uiDockRight"),
             search: rect(".cesium-viewer-geocoderContainer"),
             home: rect(".cesium-home-button"),
-            // "Support the project" button that digitalheritagelab.com shows
-            // on top of the embedded app.
+            // Clickable area of the "Support the project" button that
+            // digitalheritagelab.com shows on top of the embedded app. It is
+            // higher than the visible image.
             support: {
-              left: window.innerWidth - 352,
+              left: window.innerWidth - 353,
               right: window.innerWidth - 150,
-              top: window.innerHeight - 52,
+              top: window.innerHeight - 77,
               bottom: window.innerHeight - 12,
             },
           };
           const found = [];
-          for (const id of ["infoBox", "aiChatPanel"]) {
+          for (const id of ["infoBox", "aiChatPanel", "uiDockRight"]) {
             // A closed panel has an empty box and covers nothing.
             const panel = document.getElementById(id)?.getBoundingClientRect();
             if (!panel?.width) {
@@ -227,6 +228,7 @@ test.describe("3D Heritage Map app", () => {
             }
             for (const [name, box] of Object.entries(buttons)) {
               if (
+                !(id === "uiDockRight" && name === "GeoAI and info") &&
                 panel.left < box.right &&
                 box.left < panel.right &&
                 panel.top < box.bottom &&
@@ -256,6 +258,69 @@ test.describe("3D Heritage Map app", () => {
       await expect.poll(problems).toEqual([]);
     });
   }
+
+  for (const [width, height] of [
+    [768, 1024],
+    [390, 844],
+    [375, 667],
+  ]) {
+    test(`panels of the left dock end above the buttons at ${width}x${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      for (const [button, panel] of [
+        ["openOptionsBox", "optionsBox"],
+        ["openStoryMapBox", "storyMapBox"],
+        ["openBaseMapBox", "baseMapBox"],
+        ["openZeitreiseBox", "zeitreiseBox"],
+      ]) {
+        await page.locator(`#${button}`).click();
+        await expect(page.locator(`#${panel}`)).toBeVisible();
+        await expect
+          .poll(() =>
+            page.evaluate(
+              (id) =>
+                document.getElementById("uiDockRight").getBoundingClientRect()
+                  .top -
+                document.getElementById(id).getBoundingClientRect().bottom,
+              panel
+            )
+          )
+          .toBeGreaterThanOrEqual(0);
+      }
+    });
+  }
+
+  test("loads and shows 3D buildings only on request", async ({ page }) => {
+    // Cesium ion assets: OSM Buildings, LoD2 west and LoD2 east
+    const requested = [];
+    page.on("request", (request) => {
+      const asset = request.url().match(/\/(96188|4382415|4383827)\//);
+      if (asset) {
+        requested.push(asset[1]);
+      }
+    });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("#loadingScreen")).toBeHidden({ timeout: 40000 });
+    const osm = page.locator("#lodData");
+    const lod2 = page.locator("#lodDataGeobasis");
+    await expect(osm).not.toBeChecked();
+    await expect(lod2).not.toBeChecked();
+    await expect(page.locator("label.active", { has: osm })).toHaveCount(0);
+    await expect(page.locator("label.active", { has: lod2 })).toHaveCount(0);
+    await page.waitForTimeout(2000);
+    expect(requested).toEqual([]);
+
+    await page.locator("#openOptionsBox").click();
+    await page.locator('label[data-filter="lodDataGeobasis"]').click();
+    await expect(lod2).toBeChecked();
+    await expect.poll(() => requested).toContain("4382415");
+    expect(requested).toContain("4383827");
+    expect(requested).not.toContain("96188");
+
+    await page.locator('label[data-filter="lodData"]').click();
+    await expect.poll(() => requested).toContain("96188");
+  });
 
   for (const [panel, openButton] of [
     ["infoBox", "openInfoBox"],
