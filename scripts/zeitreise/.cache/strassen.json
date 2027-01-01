@@ -1,0 +1,2022 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.5.0",
+  "osm3s": {
+    "timestamp_osm_base": "2027-01-01T01:25:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 4400305,
+  "bounds": {
+    "minlat": 50.9384466,
+    "minlon": 6.9495824,
+    "maxlat": 50.9385453,
+    "maxlon": 6.9504391
+  },
+  "geometry": [
+    { "lat": 50.9385214, "lon": 6.9495824 },
+    { "lat": 50.9385395, "lon": 6.9496256 },
+    { "lat": 50.9385453, "lon": 6.9496756 },
+    { "lat": 50.9385416, "lon": 6.9497375 },
+    { "lat": 50.9384787, "lon": 6.9502058 },
+    { "lat": 50.9384466, "lon": 6.9504391 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both": "no",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:zone30",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 4537881,
+  "bounds": {
+    "minlat": 50.9353861,
+    "minlon": 6.9561518,
+    "maxlat": 50.9358684,
+    "maxlon": 6.9561997
+  },
+  "geometry": [
+    { "lat": 50.9358684, "lon": 6.9561518 },
+    { "lat": 50.9353861, "lon": 6.9561997 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Hohe Straße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:right:restriction": "no_stopping",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone30",
+    "surface": "paving_stones",
+    "traffic_sign": "DE:274.1",
+    "wikipedia": "de:Hohe Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 9831837,
+  "bounds": {
+    "minlat": 50.9379660,
+    "minlon": 6.9547972,
+    "maxlat": 50.9381344,
+    "maxlon": 6.9550205
+  },
+  "geometry": [
+    { "lat": 50.9379660, "lon": 6.9550205 },
+    { "lat": 50.9380246, "lon": 6.9549612 },
+    { "lat": 50.9380601, "lon": 6.9548985 },
+    { "lat": 50.9381344, "lon": 6.9547972 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Brückenstraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "surface": "asphalt",
+    "width": "4"
+  }
+},
+{
+  "type": "way",
+  "id": 23015527,
+  "bounds": {
+    "minlat": 50.9329600,
+    "minlon": 6.9497294,
+    "maxlat": 50.9330569,
+    "maxlon": 6.9508542
+  },
+  "geometry": [
+    { "lat": 50.9329600, "lon": 6.9497294 },
+    { "lat": 50.9330569, "lon": 6.9508542 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "lane",
+    "parking:left:fee": "no",
+    "parking:left:fee:conditional": "yes @ (Mo-Sa 09:00-23:00; PH off)",
+    "parking:left:orientation": "parallel",
+    "parking:right": "no",
+    "parking:right:restriction": "no_stopping",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 23015856,
+  "bounds": {
+    "minlat": 50.9334493,
+    "minlon": 6.9545266,
+    "maxlat": 50.9334598,
+    "maxlon": 6.9548916
+  },
+  "geometry": [
+    { "lat": 50.9334493, "lon": 6.9545266 },
+    { "lat": 50.9334525, "lon": 6.9546635 },
+    { "lat": 50.9334598, "lon": 6.9548916 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "bicycle_road": "yes",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both": "no",
+    "parking:condition:right": "ticket",
+    "parking:right:orientation": "parallel",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:bicycle_road",
+    "surface": "asphalt",
+    "traffic_sign": "DE:244.1"
+  }
+},
+{
+  "type": "way",
+  "id": 23487097,
+  "bounds": {
+    "minlat": 50.9341300,
+    "minlon": 6.9561846,
+    "maxlat": 50.9350213,
+    "maxlon": 6.9562222
+  },
+  "geometry": [
+    { "lat": 50.9341300, "lon": 6.9562222 },
+    { "lat": 50.9342777, "lon": 6.9562101 },
+    { "lat": 50.9344061, "lon": 6.9561953 },
+    { "lat": 50.9347239, "lon": 6.9561846 },
+    { "lat": 50.9349254, "lon": 6.9561869 },
+    { "lat": 50.9350213, "lon": 6.9561879 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "bicycle:signed": "yes",
+    "delivery": "no",
+    "highway": "pedestrian",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "Hohe Straße",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikidata": "Q1425039",
+    "wikipedia": "de:Hohe Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 23487106,
+  "bounds": {
+    "minlat": 50.9341595,
+    "minlon": 6.9553010,
+    "maxlat": 50.9341843,
+    "maxlon": 6.9556796
+  },
+  "geometry": [
+    { "lat": 50.9341595, "lon": 6.9556796 },
+    { "lat": 50.9341843, "lon": 6.9553010 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Sternengasse",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "lane",
+    "parking:left:orientation": "parallel",
+    "parking:left:restriction:conditional": "loading_only @ (Mo-Sa 08:00-18:00; PH off)",
+    "parking:right": "lane",
+    "parking:right:fee": "no",
+    "parking:right:fee:conditional": "yes @ (Mo-Sa 09:00-23:00; PH off)",
+    "parking:right:orientation": "parallel",
+    "sidewalk": "both",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "width": "5"
+  }
+},
+{
+  "type": "way",
+  "id": 23692046,
+  "bounds": {
+    "minlat": 50.9358684,
+    "minlon": 6.9561518,
+    "maxlat": 50.9363633,
+    "maxlon": 6.9562650
+  },
+  "geometry": [
+    { "lat": 50.9358684, "lon": 6.9561518 },
+    { "lat": 50.9359198, "lon": 6.9561591 },
+    { "lat": 50.9360583, "lon": 6.9561786 },
+    { "lat": 50.9363633, "lon": 6.9562650 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Fr 06:00-11:00; Sa 06:00-10:00)",
+    "name": "Hohe Straße",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikipedia": "de:Hohe Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 23799819,
+  "bounds": {
+    "minlat": 50.9383757,
+    "minlon": 6.9450750,
+    "maxlat": 50.9383833,
+    "maxlon": 6.9456851
+  },
+  "geometry": [
+    { "lat": 50.9383757, "lon": 6.9450750 },
+    { "lat": 50.9383828, "lon": 6.9456095 },
+    { "lat": 50.9383833, "lon": 6.9456851 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Breite Straße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 23912110,
+  "bounds": {
+    "minlat": 50.9377691,
+    "minlon": 6.9550205,
+    "maxlat": 50.9379660,
+    "maxlon": 6.9562308
+  },
+  "geometry": [
+    { "lat": 50.9377691, "lon": 6.9562308 },
+    { "lat": 50.9377764, "lon": 6.9561199 },
+    { "lat": 50.9379660, "lon": 6.9550205 }
+  ],
+  "tags": {
+    "foot": "yes",
+    "highway": "pedestrian",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "Brückenstraße",
+    "smoothness": "intermediate",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 30777828,
+  "bounds": {
+    "minlat": 50.9382908,
+    "minlon": 6.9534366,
+    "maxlat": 50.9383658,
+    "maxlon": 6.9539024
+  },
+  "geometry": [
+    { "lat": 50.9382908, "lon": 6.9539024 },
+    { "lat": 50.9382915, "lon": 6.9538330 },
+    { "lat": 50.9383609, "lon": 6.9534625 },
+    { "lat": 50.9383658, "lon": 6.9534366 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "left",
+    "smoothness": "intermediate",
+    "source:maxspeed": "DE:zone:30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 30777829,
+  "bounds": {
+    "minlat": 50.9382828,
+    "minlon": 6.9534105,
+    "maxlat": 50.9382915,
+    "maxlon": 6.9538330
+  },
+  "geometry": [
+    { "lat": 50.9382915, "lon": 6.9538330 },
+    { "lat": 50.9382828, "lon": 6.9536628 },
+    { "lat": 50.9382837, "lon": 6.9535990 },
+    { "lat": 50.9382865, "lon": 6.9534934 },
+    { "lat": 50.9382887, "lon": 6.9534105 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "left",
+    "source:maxspeed": "DE:zone:30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 33444801,
+  "bounds": {
+    "minlat": 50.9382511,
+    "minlon": 6.9525807,
+    "maxlat": 50.9383404,
+    "maxlon": 6.9528651
+  },
+  "geometry": [
+    { "lat": 50.9383404, "lon": 6.9525807 },
+    { "lat": 50.9382911, "lon": 6.9527511 },
+    { "lat": 50.9382511, "lon": 6.9528651 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "right",
+    "smoothness": "good",
+    "source": "photography",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 33444804,
+  "bounds": {
+    "minlat": 50.9383404,
+    "minlon": 6.9525807,
+    "maxlat": 50.9386016,
+    "maxlon": 6.9531304
+  },
+  "geometry": [
+    { "lat": 50.9386016, "lon": 6.9531304 },
+    { "lat": 50.9384807, "lon": 6.9530252 },
+    { "lat": 50.9384387, "lon": 6.9529482 },
+    { "lat": 50.9384004, "lon": 6.9528440 },
+    { "lat": 50.9383404, "lon": 6.9525807 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "right",
+    "sidewalk:right:surface": "paving_stones",
+    "smoothness": "intermediate",
+    "source": "photography",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 33469671,
+  "bounds": {
+    "minlat": 50.9383378,
+    "minlon": 6.9525807,
+    "maxlat": 50.9383529,
+    "maxlon": 6.9530493
+  },
+  "geometry": [
+    { "lat": 50.9383404, "lon": 6.9525807 },
+    { "lat": 50.9383378, "lon": 6.9528261 },
+    { "lat": 50.9383420, "lon": 6.9529404 },
+    { "lat": 50.9383529, "lon": 6.9530493 }
+  ],
+  "tags": {
+    "check_date:lit": "2021-05-31",
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "no",
+    "smoothness": "intermediate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 33469672,
+  "bounds": {
+    "minlat": 50.9383679,
+    "minlon": 6.9508308,
+    "maxlat": 50.9384186,
+    "maxlon": 6.9516321
+  },
+  "geometry": [
+    { "lat": 50.9384186, "lon": 6.9508308 },
+    { "lat": 50.9383679, "lon": 6.9516321 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Glockengasse",
+    "parking:condition:right": "no_stopping",
+    "parking:left": "on_kerb",
+    "parking:left:fee": "no",
+    "parking:left:fee:conditional": "yes @ (Mo-Sa 09:00-23:00; PH off)",
+    "parking:left:orientation": "parallel",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 33469868,
+  "bounds": {
+    "minlat": 50.9383529,
+    "minlon": 6.9530493,
+    "maxlat": 50.9383691,
+    "maxlon": 6.9532564
+  },
+  "geometry": [
+    { "lat": 50.9383529, "lon": 6.9530493 },
+    { "lat": 50.9383691, "lon": 6.9532564 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed:type": "DE:urban",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "intermediate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 35282302,
+  "bounds": {
+    "minlat": 50.9381666,
+    "minlon": 6.9529856,
+    "maxlat": 50.9382760,
+    "maxlon": 6.9532209
+  },
+  "geometry": [
+    { "lat": 50.9382760, "lon": 6.9532209 },
+    { "lat": 50.9382544, "lon": 6.9531509 },
+    { "lat": 50.9382166, "lon": 6.9530625 },
+    { "lat": 50.9381666, "lon": 6.9529856 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 48405468,
+  "bounds": {
+    "minlat": 50.9387033,
+    "minlon": 6.9456936,
+    "maxlat": 50.9388534,
+    "maxlon": 6.9477626
+  },
+  "geometry": [
+    { "lat": 50.9387033, "lon": 6.9456936 },
+    { "lat": 50.9387506, "lon": 6.9458580 },
+    { "lat": 50.9387723, "lon": 6.9459484 },
+    { "lat": 50.9387901, "lon": 6.9460666 },
+    { "lat": 50.9388106, "lon": 6.9463170 },
+    { "lat": 50.9388235, "lon": 6.9468496 },
+    { "lat": 50.9388506, "lon": 6.9476816 },
+    { "lat": 50.9388534, "lon": 6.9477626 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "bicycle:signed": "yes",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Sa 06:00-11:00)",
+    "name": "Breite Straße",
+    "parking:condition:both": "no_parking",
+    "sidewalk": "both",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikidata": "Q19792274",
+    "wikimedia_commons": "Category:Breite Straße (Köln)",
+    "wikipedia": "de:Breite Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 48405469,
+  "bounds": {
+    "minlat": 50.9386050,
+    "minlon": 6.9451886,
+    "maxlat": 50.9387033,
+    "maxlon": 6.9456936
+  },
+  "geometry": [
+    { "lat": 50.9386050, "lon": 6.9451886 },
+    { "lat": 50.9386404, "lon": 6.9453888 },
+    { "lat": 50.9386729, "lon": 6.9455750 },
+    { "lat": 50.9387033, "lon": 6.9456936 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Sa 06:00-11:00)",
+    "name": "Breite Straße",
+    "parking:condition:both": "no_parking",
+    "sidewalk": "both",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikidata": "Q19792274",
+    "wikimedia_commons": "Category:Breite Straße (Köln)",
+    "wikipedia": "de:Breite Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 64487975,
+  "bounds": {
+    "minlat": 50.9364243,
+    "minlon": 6.9498806,
+    "maxlat": 50.9368251,
+    "maxlon": 6.9563063
+  },
+  "geometry": [
+    { "lat": 50.9364872, "lon": 6.9498806 },
+    { "lat": 50.9364982, "lon": 6.9503337 },
+    { "lat": 50.9364974, "lon": 6.9509302 },
+    { "lat": 50.9364843, "lon": 6.9513502 },
+    { "lat": 50.9364666, "lon": 6.9516649 },
+    { "lat": 50.9364243, "lon": 6.9522458 },
+    { "lat": 50.9364249, "lon": 6.9524498 },
+    { "lat": 50.9364333, "lon": 6.9527698 },
+    { "lat": 50.9364366, "lon": 6.9528965 },
+    { "lat": 50.9364397, "lon": 6.9529498 },
+    { "lat": 50.9364626, "lon": 6.9533370 },
+    { "lat": 50.9364838, "lon": 6.9536973 },
+    { "lat": 50.9364965, "lon": 6.9545286 },
+    { "lat": 50.9365034, "lon": 6.9548686 },
+    { "lat": 50.9365052, "lon": 6.9549951 },
+    { "lat": 50.9365107, "lon": 6.9552700 },
+    { "lat": 50.9365443, "lon": 6.9553606 },
+    { "lat": 50.9365838, "lon": 6.9555931 },
+    { "lat": 50.9366696, "lon": 6.9558201 },
+    { "lat": 50.9367654, "lon": 6.9560478 },
+    { "lat": 50.9368251, "lon": 6.9563063 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bicycle:conditional": "yes @ (Mo-Sa 00:00-11:00,20:00-24:00, Su,PH 00:00-24:00)",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Fr 06:00-11:00; Sa 06:00-10:00)",
+    "name": "Schildergasse",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikidata": "Q2235506",
+    "wikimedia_commons": "Category:Schildergasse (Köln)",
+    "wikipedia": "de:Schildergasse"
+  }
+},
+{
+  "type": "way",
+  "id": 117679362,
+  "bounds": {
+    "minlat": 50.9350213,
+    "minlon": 6.9561879,
+    "maxlat": 50.9351722,
+    "maxlon": 6.9561906
+  },
+  "geometry": [
+    { "lat": 50.9351722, "lon": 6.9561906 },
+    { "lat": 50.9351398, "lon": 6.9561903 },
+    { "lat": 50.9351164, "lon": 6.9561900 },
+    { "lat": 50.9350813, "lon": 6.9561896 },
+    { "lat": 50.9350590, "lon": 6.9561894 },
+    { "lat": 50.9350213, "lon": 6.9561879 }
+  ],
+  "tags": {
+    "highway": "path",
+    "lit": "yes",
+    "name": "Hohe Straße",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "wikidata": "Q1425039",
+    "wikipedia": "de:Hohe Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 117679363,
+  "bounds": {
+    "minlat": 50.9351722,
+    "minlon": 6.9561906,
+    "maxlat": 50.9353861,
+    "maxlon": 6.9561997
+  },
+  "geometry": [
+    { "lat": 50.9353861, "lon": 6.9561997 },
+    { "lat": 50.9352982, "lon": 6.9561981 },
+    { "lat": 50.9352446, "lon": 6.9561969 },
+    { "lat": 50.9351722, "lon": 6.9561906 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Hohe Straße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:right:restriction": "no_stopping",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone30",
+    "surface": "asphalt",
+    "wikidata": "Q1425039",
+    "wikipedia": "de:Hohe Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 121935993,
+  "bounds": {
+    "minlat": 50.9341528,
+    "minlon": 6.9540855,
+    "maxlat": 50.9342123,
+    "maxlon": 6.9550376
+  },
+  "geometry": [
+    { "lat": 50.9342043, "lon": 6.9550376 },
+    { "lat": 50.9342123, "lon": 6.9548720 },
+    { "lat": 50.9342090, "lon": 6.9545577 },
+    { "lat": 50.9341528, "lon": 6.9540855 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "Sternengasse",
+    "parking:left": "separate",
+    "parking:right": "no",
+    "parking:right:restriction": "no_stopping",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 129316656,
+  "bounds": {
+    "minlat": 50.9382649,
+    "minlon": 6.9539024,
+    "maxlat": 50.9382908,
+    "maxlon": 6.9541899
+  },
+  "geometry": [
+    { "lat": 50.9382649, "lon": 6.9541899 },
+    { "lat": 50.9382908, "lon": 6.9539024 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Brückenstraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "lane",
+    "parking:left:orientation": "parallel",
+    "parking:left:restriction:conditional": "loading_only @ (Mo-Sa 07:00-19:00; PH off)",
+    "parking:right:restriction": "no_stopping",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:zone:30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 129316657,
+  "bounds": {
+    "minlat": 50.9381642,
+    "minlon": 6.9541899,
+    "maxlat": 50.9382649,
+    "maxlon": 6.9546891
+  },
+  "geometry": [
+    { "lat": 50.9381642, "lon": 6.9546891 },
+    { "lat": 50.9381676, "lon": 6.9546725 },
+    { "lat": 50.9382649, "lon": 6.9541899 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Brückenstraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left:restriction": "no_stopping",
+    "parking:right": "lane",
+    "parking:right:fee": "no",
+    "parking:right:fee:conditional": "yes @ (Mo-Sa 09:00-23:00)",
+    "parking:right:orientation": "parallel",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 129316658,
+  "bounds": {
+    "minlat": 50.9381190,
+    "minlon": 6.9547972,
+    "maxlat": 50.9381635,
+    "maxlon": 6.9550437
+  },
+  "geometry": [
+    { "lat": 50.9381635, "lon": 6.9550437 },
+    { "lat": 50.9381313, "lon": 6.9549733 },
+    { "lat": 50.9381190, "lon": 6.9549019 },
+    { "lat": 50.9381344, "lon": 6.9547972 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Brückenstraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "right",
+    "sidewalk:right:surface": "paving_stones",
+    "source": "photography",
+    "source:maxspeed": "DE:zone:30",
+    "surface": "asphalt",
+    "width": "5"
+  }
+},
+{
+  "type": "way",
+  "id": 143856646,
+  "bounds": {
+    "minlat": 50.9389873,
+    "minlon": 6.9532044,
+    "maxlat": 50.9390232,
+    "maxlon": 6.9535793
+  },
+  "geometry": [
+    { "lat": 50.9389873, "lon": 6.9535793 },
+    { "lat": 50.9390021, "lon": 6.9534530 },
+    { "lat": 50.9390154, "lon": 6.9533373 },
+    { "lat": 50.9390232, "lon": 6.9532044 }
+  ],
+  "tags": {
+    "footway:surface": "asphalt",
+    "highway": "path",
+    "lit": "yes",
+    "name": "Breite Straße",
+    "segregated": "yes",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 147148325,
+  "bounds": {
+    "minlat": 50.9364665,
+    "minlon": 6.9487972,
+    "maxlat": 50.9364671,
+    "maxlon": 6.9493000
+  },
+  "geometry": [
+    { "lat": 50.9364668, "lon": 6.9487972 },
+    { "lat": 50.9364671, "lon": 6.9489679 },
+    { "lat": 50.9364665, "lon": 6.9493000 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bicycle:conditional": "yes @ (Mo-Sa 00:00-11:00,20:00-24:00, Su,PH 00:00-24:00)",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Fr 06:00-11:00; Sa 06:00-10:00)",
+    "name": "Schildergasse",
+    "surface": "paving_stones",
+    "wikipedia": "de:Schildergasse"
+  }
+},
+{
+  "type": "way",
+  "id": 154856878,
+  "bounds": {
+    "minlat": 50.9388534,
+    "minlon": 6.9477626,
+    "maxlat": 50.9390649,
+    "maxlon": 6.9524053
+  },
+  "geometry": [
+    { "lat": 50.9388534, "lon": 6.9477626 },
+    { "lat": 50.9388535, "lon": 6.9478509 },
+    { "lat": 50.9388542, "lon": 6.9485889 },
+    { "lat": 50.9388879, "lon": 6.9495047 },
+    { "lat": 50.9389256, "lon": 6.9503335 },
+    { "lat": 50.9389303, "lon": 6.9504535 },
+    { "lat": 50.9389390, "lon": 6.9505957 },
+    { "lat": 50.9389591, "lon": 6.9507060 },
+    { "lat": 50.9389718, "lon": 6.9507729 },
+    { "lat": 50.9390165, "lon": 6.9511040 },
+    { "lat": 50.9390459, "lon": 6.9514260 },
+    { "lat": 50.9390642, "lon": 6.9523382 },
+    { "lat": 50.9390649, "lon": 6.9524053 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "bicycle:signed": "yes",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Fr 06:00-11:00;Sa 06:00-10:00)",
+    "name": "Breite Straße",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikidata": "Q19792274",
+    "wikimedia_commons": "Category:Breite Straße (Köln)",
+    "wikipedia": "de:Breite Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 160312594,
+  "bounds": {
+    "minlat": 50.9363633,
+    "minlon": 6.9562246,
+    "maxlat": 50.9401804,
+    "maxlon": 6.9564016
+  },
+  "geometry": [
+    { "lat": 50.9363633, "lon": 6.9562650 },
+    { "lat": 50.9364259, "lon": 6.9562819 },
+    { "lat": 50.9365456, "lon": 6.9562928 },
+    { "lat": 50.9368251, "lon": 6.9563063 },
+    { "lat": 50.9370747, "lon": 6.9562562 },
+    { "lat": 50.9374836, "lon": 6.9562246 },
+    { "lat": 50.9377691, "lon": 6.9562308 },
+    { "lat": 50.9381047, "lon": 6.9562644 },
+    { "lat": 50.9384367, "lon": 6.9562944 },
+    { "lat": 50.9391690, "lon": 6.9563168 },
+    { "lat": 50.9398783, "lon": 6.9563631 },
+    { "lat": 50.9401804, "lon": 6.9564016 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bicycle:conditional": "yes @ (Mo-Sa 00:00-11:00,20:00-24:00, Su,PH 00:00-24:00)",
+    "highway": "pedestrian",
+    "lanes": "2",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Fr 06:00-11:00; Sa 06:00-10:00)",
+    "name": "Hohe Straße",
+    "parking:both": "no",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikidata": "Q1425039",
+    "wikipedia": "de:Hohe Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 175607927,
+  "bounds": {
+    "minlat": 50.9383386,
+    "minlon": 6.9521151,
+    "maxlat": 50.9383405,
+    "maxlon": 6.9524659
+  },
+  "geometry": [
+    { "lat": 50.9383386, "lon": 6.9521151 },
+    { "lat": 50.9383396, "lon": 6.9523003 },
+    { "lat": 50.9383401, "lon": 6.9523997 },
+    { "lat": 50.9383405, "lon": 6.9524659 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Glockengasse",
+    "parking:condition:both": "no_stopping",
+    "parking:left": "no",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 189055297,
+  "bounds": {
+    "minlat": 50.9382760,
+    "minlon": 6.9532209,
+    "maxlat": 50.9382887,
+    "maxlon": 6.9534105
+  },
+  "geometry": [
+    { "lat": 50.9382887, "lon": 6.9534105 },
+    { "lat": 50.9382760, "lon": 6.9532209 }
+  ],
+  "tags": {
+    "destination:symbol:to": "motorway",
+    "destination:to": "Süd",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "left",
+    "smoothness": "good",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 200671461,
+  "bounds": {
+    "minlat": 50.9332249,
+    "minlon": 6.9524917,
+    "maxlat": 50.9332836,
+    "maxlon": 6.9528106
+  },
+  "geometry": [
+    { "lat": 50.9332249, "lon": 6.9524917 },
+    { "lat": 50.9332759, "lon": 6.9527668 },
+    { "lat": 50.9332836, "lon": 6.9528106 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 203971499,
+  "bounds": {
+    "minlat": 50.9333432,
+    "minlon": 6.9535115,
+    "maxlat": 50.9334493,
+    "maxlon": 6.9545266
+  },
+  "geometry": [
+    { "lat": 50.9334493, "lon": 6.9545266 },
+    { "lat": 50.9334398, "lon": 6.9542899 },
+    { "lat": 50.9333699, "lon": 6.9537551 },
+    { "lat": 50.9333615, "lon": 6.9536814 },
+    { "lat": 50.9333559, "lon": 6.9536330 },
+    { "lat": 50.9333432, "lon": 6.9535115 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:left:lane": "exclusive",
+    "cycleway:right:lane": "advisory",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:urban",
+    "surface": "asphalt",
+    "turn:lanes": "left;through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 203971500,
+  "bounds": {
+    "minlat": 50.9333399,
+    "minlon": 6.9532895,
+    "maxlat": 50.9333432,
+    "maxlon": 6.9535115
+  },
+  "geometry": [
+    { "lat": 50.9333432, "lon": 6.9535115 },
+    { "lat": 50.9333399, "lon": 6.9532895 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "residential",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Agrippastraße",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 366994602,
+  "bounds": {
+    "minlat": 50.9383404,
+    "minlon": 6.9524659,
+    "maxlat": 50.9383405,
+    "maxlon": 6.9525807
+  },
+  "geometry": [
+    { "lat": 50.9383405, "lon": 6.9524659 },
+    { "lat": 50.9383404, "lon": 6.9525807 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "4",
+    "lanes:backward": "1",
+    "lanes:forward": "3",
+    "lit": "yes",
+    "name": "Glockengasse",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "smoothness": "good",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|left|right"
+  }
+},
+{
+  "type": "way",
+  "id": 370457083,
+  "bounds": {
+    "minlat": 50.9381666,
+    "minlon": 6.9528651,
+    "maxlat": 50.9382511,
+    "maxlon": 6.9529856
+  },
+  "geometry": [
+    { "lat": 50.9382511, "lon": 6.9528651 },
+    { "lat": 50.9382067, "lon": 6.9529396 },
+    { "lat": 50.9381666, "lon": 6.9529856 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "smoothness": "excellent",
+    "source": "photography",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 370457084,
+  "bounds": {
+    "minlat": 50.9390331,
+    "minlon": 6.9535873,
+    "maxlat": 50.9390495,
+    "maxlon": 6.9537531
+  },
+  "geometry": [
+    { "lat": 50.9390495, "lon": 6.9535873 },
+    { "lat": 50.9390377, "lon": 6.9537066 },
+    { "lat": 50.9390331, "lon": 6.9537531 }
+  ],
+  "tags": {
+    "cycleway:left": "track",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Breite Straße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "lane",
+    "parking:left:orientation": "parallel",
+    "parking:left:restriction": "no_parking",
+    "parking:left:restriction:conditional": "none @ residents AND (Mo-Sa 00:00-08:00,18:00-24:00; Su,PH 00:00-24:00)",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone:30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 414434980,
+  "bounds": {
+    "minlat": 50.9383658,
+    "minlon": 6.9532703,
+    "maxlat": 50.9384052,
+    "maxlon": 6.9534366
+  },
+  "geometry": [
+    { "lat": 50.9383658, "lon": 6.9534366 },
+    { "lat": 50.9384052, "lon": 6.9532703 }
+  ],
+  "tags": {
+    "destination:symbol:to": "motorway",
+    "destination:to": "Nord/Ost",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Glockengasse",
+    "oneway": "yes",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 432774901,
+  "bounds": {
+    "minlat": 50.9381344,
+    "minlon": 6.9546891,
+    "maxlat": 50.9381642,
+    "maxlon": 6.9547972
+  },
+  "geometry": [
+    { "lat": 50.9381344, "lon": 6.9547972 },
+    { "lat": 50.9381642, "lon": 6.9546891 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Brückenstraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 533123612,
+  "bounds": {
+    "minlat": 50.9332836,
+    "minlon": 6.9528106,
+    "maxlat": 50.9333399,
+    "maxlon": 6.9532895
+  },
+  "geometry": [
+    { "lat": 50.9332836, "lon": 6.9528106 },
+    { "lat": 50.9333107, "lon": 6.9529955 },
+    { "lat": 50.9333199, "lon": 6.9530560 },
+    { "lat": 50.9333258, "lon": 6.9530951 },
+    { "lat": 50.9333276, "lon": 6.9531105 },
+    { "lat": 50.9333399, "lon": 6.9532895 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "sidewalk": "both",
+    "sidewalk:both:surface": "paving_stones",
+    "surface": "asphalt",
+    "turn:lanes:forward": "left|right"
+  }
+},
+{
+  "type": "way",
+  "id": 712296580,
+  "bounds": {
+    "minlat": 50.9390232,
+    "minlon": 6.9524053,
+    "maxlat": 50.9390669,
+    "maxlon": 6.9532044
+  },
+  "geometry": [
+    { "lat": 50.9390649, "lon": 6.9524053 },
+    { "lat": 50.9390669, "lon": 6.9524507 },
+    { "lat": 50.9390285, "lon": 6.9530390 },
+    { "lat": 50.9390235, "lon": 6.9531160 },
+    { "lat": 50.9390232, "lon": 6.9532044 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "name": "Breite Straße",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikidata": "Q19792274",
+    "wikimedia_commons": "Category:Breite Straße (Köln)",
+    "wikipedia": "de:Breite Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 1065789418,
+  "bounds": {
+    "minlat": 50.9390520,
+    "minlon": 6.9538586,
+    "maxlat": 50.9391431,
+    "maxlon": 6.9540719
+  },
+  "geometry": [
+    { "lat": 50.9390520, "lon": 6.9538586 },
+    { "lat": 50.9390642, "lon": 6.9539059 },
+    { "lat": 50.9390853, "lon": 6.9539614 },
+    { "lat": 50.9391431, "lon": 6.9540719 }
+  ],
+  "tags": {
+    "cycleway:left": "track",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Breite Straße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both:restriction": "no_stopping",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone:30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1311017892,
+  "bounds": {
+    "minlat": 50.9364665,
+    "minlon": 6.9493000,
+    "maxlat": 50.9364872,
+    "maxlon": 6.9498806
+  },
+  "geometry": [
+    { "lat": 50.9364665, "lon": 6.9493000 },
+    { "lat": 50.9364674, "lon": 6.9493833 },
+    { "lat": 50.9364872, "lon": 6.9498806 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bicycle:conditional": "yes @ (Mo-Sa 00:00-11:00,20:00-24:00, Su,PH 00:00-24:00)",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Fr 06:00-11:00; Sa 06:00-10:00)",
+    "name": "Schildergasse",
+    "surface": "paving_stones",
+    "wikipedia": "de:Schildergasse"
+  }
+},
+{
+  "type": "way",
+  "id": 1384116662,
+  "bounds": {
+    "minlat": 50.9390495,
+    "minlon": 6.9534491,
+    "maxlat": 50.9390699,
+    "maxlon": 6.9535873
+  },
+  "geometry": [
+    { "lat": 50.9390699, "lon": 6.9534491 },
+    { "lat": 50.9390495, "lon": 6.9535873 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Breite Straße",
+    "oneway": "yes",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone:30",
+    "surface": "asphalt",
+    "zone:traffic": "DE:urban"
+  }
+},
+{
+  "type": "way",
+  "id": 1384116663,
+  "bounds": {
+    "minlat": 50.9389271,
+    "minlon": 6.9535793,
+    "maxlat": 50.9389873,
+    "maxlon": 6.9538099
+  },
+  "geometry": [
+    { "lat": 50.9389569, "lon": 6.9538099 },
+    { "lat": 50.9389271, "lon": 6.9537207 },
+    { "lat": 50.9389647, "lon": 6.9536359 },
+    { "lat": 50.9389873, "lon": 6.9535793 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "lit": "yes",
+    "name": "Breite Straße",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1433423414,
+  "bounds": {
+    "minlat": 50.9401804,
+    "minlon": 6.9564016,
+    "maxlat": 50.9402097,
+    "maxlon": 6.9564037
+  },
+  "geometry": [
+    { "lat": 50.9401804, "lon": 6.9564016 },
+    { "lat": 50.9402097, "lon": 6.9564037 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "pedestrian",
+    "lanes": "2",
+    "lit": "yes",
+    "motor_vehicle:conditional": "delivery @ (Mo-Fr 06:00-11:00; Sa 06:00-10:00)",
+    "name": "Hohe Straße",
+    "smoothness": "good",
+    "surface": "paving_stones",
+    "wikidata": "Q1425039",
+    "wikipedia": "de:Hohe Straße (Köln)"
+  }
+},
+{
+  "type": "way",
+  "id": 1471702437,
+  "bounds": {
+    "minlat": 50.9330821,
+    "minlon": 6.9511256,
+    "maxlat": 50.9331725,
+    "maxlon": 6.9520673
+  },
+  "geometry": [
+    { "lat": 50.9330821, "lon": 6.9511256 },
+    { "lat": 50.9331725, "lon": 6.9520673 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "no",
+    "parking:left:restriction": "no_stopping",
+    "parking:right": "lane",
+    "parking:right:fee": "no",
+    "parking:right:fee:conditional": "yes @ (Mo-Sa 09:00-23:00; PH off)",
+    "parking:right:orientation": "parallel",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1471702438,
+  "bounds": {
+    "minlat": 50.9331725,
+    "minlon": 6.9520673,
+    "maxlat": 50.9332249,
+    "maxlon": 6.9524917
+  },
+  "geometry": [
+    { "lat": 50.9331725, "lon": 6.9520673 },
+    { "lat": 50.9332249, "lon": 6.9524917 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "no",
+    "parking:left:restriction": "no_stopping",
+    "parking:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1471911960,
+  "bounds": {
+    "minlat": 50.9390331,
+    "minlon": 6.9537531,
+    "maxlat": 50.9390520,
+    "maxlon": 6.9538586
+  },
+  "geometry": [
+    { "lat": 50.9390331, "lon": 6.9537531 },
+    { "lat": 50.9390520, "lon": 6.9538586 }
+  ],
+  "tags": {
+    "cycleway:left": "track",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "maxspeed:type": "DE:zone30",
+    "name": "Breite Straße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "lane",
+    "parking:left:orientation": "parallel",
+    "parking:left:restriction": "no_parking",
+    "parking:left:restriction:conditional": "none @ residents AND (Mo-Sa 00:00-08:00,18:00-24:00; Su,PH 00:00-24:00)",
+    "parking:left:zone": "CITY",
+    "parking:right:restriction": "no_stopping",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone:30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1535476621,
+  "bounds": {
+    "minlat": 50.9384186,
+    "minlon": 6.9504391,
+    "maxlat": 50.9384466,
+    "maxlon": 6.9508308
+  },
+  "geometry": [
+    { "lat": 50.9384466, "lon": 6.9504391 },
+    { "lat": 50.9384186, "lon": 6.9508308 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Glockengasse",
+    "parking:condition:right": "no_stopping",
+    "parking:left": "on_kerb",
+    "parking:left:access": "no",
+    "parking:left:disabled": "designated",
+    "parking:left:orientation": "parallel",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1535476622,
+  "bounds": {
+    "minlat": 50.9383386,
+    "minlon": 6.9516321,
+    "maxlat": 50.9383679,
+    "maxlon": 6.9521151
+  },
+  "geometry": [
+    { "lat": 50.9383679, "lon": 6.9516321 },
+    { "lat": 50.9383386, "lon": 6.9521151 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Glockengasse",
+    "parking:condition:right": "no_stopping",
+    "parking:left": "on_kerb",
+    "parking:left:orientation": "parallel",
+    "parking:left:restriction": "loading_only",
+    "sidewalk": "left",
+    "sidewalk:left:surface": "paving_stones",
+    "smoothness": "good",
+    "source:maxspeed": "DE:zone30",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804231,
+  "bounds": {
+    "minlat": 50.9341300,
+    "minlon": 6.9560418,
+    "maxlat": 50.9341390,
+    "maxlon": 6.9562222
+  },
+  "geometry": [
+    { "lat": 50.9341300, "lon": 6.9562222 },
+    { "lat": 50.9341390, "lon": 6.9560418 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Sternengasse",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "separate",
+    "parking:right": "no",
+    "sidewalk": "both",
+    "surface": "asphalt",
+    "width": "5"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804232,
+  "bounds": {
+    "minlat": 50.9341390,
+    "minlon": 6.9558595,
+    "maxlat": 50.9341502,
+    "maxlon": 6.9560418
+  },
+  "geometry": [
+    { "lat": 50.9341390, "lon": 6.9560418 },
+    { "lat": 50.9341502, "lon": 6.9558595 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Sternengasse",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "separate",
+    "parking:right": "no",
+    "sidewalk": "both",
+    "surface": "asphalt",
+    "width": "5"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804233,
+  "bounds": {
+    "minlat": 50.9341843,
+    "minlon": 6.9551893,
+    "maxlat": 50.9341932,
+    "maxlon": 6.9553010
+  },
+  "geometry": [
+    { "lat": 50.9341843, "lon": 6.9553010 },
+    { "lat": 50.9341932, "lon": 6.9551893 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Sternengasse",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "separate",
+    "parking:right": "lane",
+    "parking:right:fee": "no",
+    "parking:right:fee:conditional": "yes @ (Mo-Sa 09:00-23:00; PH off)",
+    "parking:right:orientation": "parallel",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804235,
+  "bounds": {
+    "minlat": 50.9341502,
+    "minlon": 6.9556796,
+    "maxlat": 50.9341595,
+    "maxlon": 6.9558595
+  },
+  "geometry": [
+    { "lat": 50.9341502, "lon": 6.9558595 },
+    { "lat": 50.9341595, "lon": 6.9556796 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "name": "Sternengasse",
+    "oneway": "yes",
+    "parking:left": "separate",
+    "parking:right": "lane",
+    "parking:right:fee": "no",
+    "parking:right:fee:conditional": "yes @ (Mo-Sa 09:00-23:00; PH off)",
+    "parking:right:orientation": "parallel",
+    "sidewalk": "both",
+    "surface": "asphalt",
+    "width": "5"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804236,
+  "bounds": {
+    "minlat": 50.9340840,
+    "minlon": 6.9533938,
+    "maxlat": 50.9341528,
+    "maxlon": 6.9540855
+  },
+  "geometry": [
+    { "lat": 50.9341528, "lon": 6.9540855 },
+    { "lat": 50.9341229, "lon": 6.9537969 },
+    { "lat": 50.9340944, "lon": 6.9535216 },
+    { "lat": 50.9340883, "lon": 6.9534463 },
+    { "lat": 50.9340840, "lon": 6.9533938 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "Sternengasse",
+    "parking:right": "no",
+    "parking:right:restriction": "no_stopping",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804237,
+  "bounds": {
+    "minlat": 50.9341932,
+    "minlon": 6.9550376,
+    "maxlat": 50.9342043,
+    "maxlon": 6.9551893
+  },
+  "geometry": [
+    { "lat": 50.9341932, "lon": 6.9551893 },
+    { "lat": 50.9342011, "lon": 6.9551040 },
+    { "lat": 50.9342043, "lon": 6.9550376 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "Sternengasse",
+    "parking:left": "separate",
+    "parking:right": "no",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804238,
+  "bounds": {
+    "minlat": 50.9334660,
+    "minlon": 6.9554606,
+    "maxlat": 50.9334693,
+    "maxlon": 6.9557013
+  },
+  "geometry": [
+    { "lat": 50.9334660, "lon": 6.9554606 },
+    { "lat": 50.9334664, "lon": 6.9554847 },
+    { "lat": 50.9334686, "lon": 6.9556172 },
+    { "lat": 50.9334693, "lon": 6.9557013 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "bicycle_road": "yes",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "no",
+    "parking:left:restriction": "no_stopping",
+    "parking:right": "lane",
+    "parking:right:fee": "no",
+    "parking:right:orientation": "parallel",
+    "parking:right:restriction:conditional": "loading_only @ (Mo-Sa 08:00-18:00; PH off)",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:bicycle_road",
+    "surface": "asphalt",
+    "traffic_sign": "DE:244.1"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804239,
+  "bounds": {
+    "minlat": 50.9334607,
+    "minlon": 6.9549717,
+    "maxlat": 50.9334660,
+    "maxlon": 6.9554606
+  },
+  "geometry": [
+    { "lat": 50.9334607, "lon": 6.9549717 },
+    { "lat": 50.9334660, "lon": 6.9554606 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "bicycle_road": "yes",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:condition:right": "ticket",
+    "parking:left": "no",
+    "parking:left:restriction": "no_stopping",
+    "parking:right": "lane",
+    "parking:right:fee": "no",
+    "parking:right:fee:conditional": "yes @ (Mo-Sa 09:00-23:00; PH off)",
+    "parking:right:orientation": "parallel",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:bicycle_road",
+    "surface": "asphalt",
+    "traffic_sign": "DE:244.1"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804242,
+  "bounds": {
+    "minlat": 50.9334598,
+    "minlon": 6.9548916,
+    "maxlat": 50.9334607,
+    "maxlon": 6.9549717
+  },
+  "geometry": [
+    { "lat": 50.9334598, "lon": 6.9548916 },
+    { "lat": 50.9334607, "lon": 6.9549717 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "bicycle_road": "yes",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both": "no",
+    "parking:left:restriction": "no_stopping",
+    "parking:right:orientation": "parallel",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:bicycle_road",
+    "surface": "asphalt",
+    "traffic_sign": "DE:244.1"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804243,
+  "bounds": {
+    "minlat": 50.9334732,
+    "minlon": 6.9559507,
+    "maxlat": 50.9334774,
+    "maxlon": 6.9562580
+  },
+  "geometry": [
+    { "lat": 50.9334732, "lon": 6.9559507 },
+    { "lat": 50.9334774, "lon": 6.9562580 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "bicycle_road": "yes",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both": "no",
+    "parking:right:restriction": "no_stopping",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:bicycle_road",
+    "surface": "asphalt",
+    "traffic_sign": "DE:244.1"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804244,
+  "bounds": {
+    "minlat": 50.9334709,
+    "minlon": 6.9558234,
+    "maxlat": 50.9334732,
+    "maxlon": 6.9559507
+  },
+  "geometry": [
+    { "lat": 50.9334709, "lon": 6.9558234 },
+    { "lat": 50.9334732, "lon": 6.9559507 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "bicycle_road": "yes",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "no",
+    "parking:right": "lane",
+    "parking:right:access:conditional": "no @ (Mo-Fr 07:00-20:00; Sa 07:00-14:00; Su off)",
+    "parking:right:disabled:conditional": "designated @ (Mo-Fr 07:00-20:00; Sa 07:00-14:00; Su off)",
+    "parking:right:fee": "no",
+    "parking:right:orientation": "parallel",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:bicycle_road",
+    "surface": "asphalt",
+    "traffic_sign": "DE:244.1"
+  }
+},
+{
+  "type": "way",
+  "id": 1546804245,
+  "bounds": {
+    "minlat": 50.9334693,
+    "minlon": 6.9557013,
+    "maxlat": 50.9334709,
+    "maxlon": 6.9558234
+  },
+  "geometry": [
+    { "lat": 50.9334693, "lon": 6.9557013 },
+    { "lat": 50.9334709, "lon": 6.9558234 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "bicycle_road": "yes",
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:left": "no",
+    "parking:right": "lane",
+    "parking:right:fee": "no",
+    "parking:right:orientation": "parallel",
+    "parking:right:restriction:conditional": "loading_only @ (Mo-Sa 08:00-18:00; PH off)",
+    "sidewalk": "both",
+    "source:maxspeed": "DE:bicycle_road",
+    "surface": "asphalt",
+    "traffic_sign": "DE:244.1"
+  }
+},
+{
+  "type": "way",
+  "id": 1560568232,
+  "bounds": {
+    "minlat": 50.9330569,
+    "minlon": 6.9508542,
+    "maxlat": 50.9330821,
+    "maxlon": 6.9511256
+  },
+  "geometry": [
+    { "lat": 50.9330569, "lon": 6.9508542 },
+    { "lat": 50.9330602, "lon": 6.9508902 },
+    { "lat": 50.9330660, "lon": 6.9509524 },
+    { "lat": 50.9330713, "lon": 6.9510094 },
+    { "lat": 50.9330821, "lon": 6.9511256 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Agrippastraße",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "parking:both": "no",
+    "parking:both:restriction": "no_stopping",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

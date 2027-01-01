@@ -1,0 +1,82 @@
+{
+  "hash": "4b73603f",
+  "configHash": "2862188c",
+  "lockfileHash": "7e365d53",
+  "browserHash": "5c857d2f",
+  "optimized": {
+    "three": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/build/three.module.js",
+      "file": "three.js",
+      "fileHash": "aabd82b6",
+      "needsInterop": false
+    },
+    "three/addons/controls/OrbitControls.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "file": "three_addons_controls_OrbitControls__js.js",
+      "fileHash": "644c5e33",
+      "needsInterop": false
+    },
+    "three/addons/exporters/GLTFExporter.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/exporters/GLTFExporter.js",
+      "file": "three_addons_exporters_GLTFExporter__js.js",
+      "fileHash": "53176a00",
+      "needsInterop": false
+    },
+    "three/addons/libs/meshopt_decoder.module.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js",
+      "file": "three_addons_libs_meshopt___decoder__module__js.js",
+      "fileHash": "1887f4a7",
+      "needsInterop": false
+    },
+    "three/addons/loaders/GLTFLoader.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+      "file": "three_addons_loaders_GLTFLoader__js.js",
+      "fileHash": "355ef701",
+      "needsInterop": false
+    },
+    "three/addons/objects/Sky.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/objects/Sky.js",
+      "file": "three_addons_objects_Sky__js.js",
+      "fileHash": "c68e44c6",
+      "needsInterop": false
+    },
+    "three/addons/postprocessing/EffectComposer.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/postprocessing/EffectComposer.js",
+      "file": "three_addons_postprocessing_EffectComposer__js.js",
+      "fileHash": "3ca7250a",
+      "needsInterop": false
+    },
+    "three/addons/postprocessing/GTAOPass.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/postprocessing/GTAOPass.js",
+      "file": "three_addons_postprocessing_GTAOPass__js.js",
+      "fileHash": "513f32fc",
+      "needsInterop": false
+    },
+    "three/addons/postprocessing/OutputPass.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/postprocessing/OutputPass.js",
+      "file": "three_addons_postprocessing_OutputPass__js.js",
+      "fileHash": "374cb790",
+      "needsInterop": false
+    },
+    "three/addons/postprocessing/RenderPass.js": {
+      "src": "../../../../../../../3D-Heumarkt-Kreuterkarten/heumarkt-1850/node_modules/three/examples/jsm/postprocessing/RenderPass.js",
+      "file": "three_addons_postprocessing_RenderPass__js.js",
+      "fileHash": "a168ce85",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "CopyShader-VOVgJxKe": {
+      "file": "CopyShader-VOVgJxKe.js",
+      "isDynamicEntry": false
+    },
+    "Pass-CRt0OQS3": {
+      "file": "Pass-CRt0OQS3.js",
+      "isDynamicEntry": false
+    },
+    "three.module-uHx5xAHc": {
+      "file": "three.module-uHx5xAHc.js",
+      "isDynamicEntry": false
+    }
+  }
+}
