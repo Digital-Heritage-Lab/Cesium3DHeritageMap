@@ -10,7 +10,9 @@ const argv = yargs(process.argv).options({
   },
 }).argv;
 
-const baseUrl = `http://localhost:3000`;
+// Set E2E_PORT if another program already uses port 3000.
+const port = process.env.E2E_PORT || 3000;
+const baseUrl = `http://localhost:${port}`;
 const updateSnapshots = argv["update-snapshots"];
 
 let reporter = "line";
@@ -77,7 +79,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: "npm run start -- --production --port 3000",
+    command: `npm run start -- --production --port ${port}`,
     url: baseUrl,
     reuseExistingServer: false,
   },
