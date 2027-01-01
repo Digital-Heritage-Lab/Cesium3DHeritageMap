@@ -2107,9 +2107,10 @@ const panels = {
     aichat: { panel: 'aiChatPanel', button: 'toggleAiChat' }
 };
 
-// The info panel (top right) may stay open next to the AI chat (bottom right)
-// and the story map (left side): monument details triggered from those panels
-// must not close the panel the user is working in.
+// The info panel may stay open next to the AI chat and the story map (left
+// side): monument details triggered from those panels must not close the panel
+// the user is working in. Next to the chat, which shares the right side with
+// it, the info panel moves (see .info-beside-chat in AIChatStyles.css).
 const infoPanelCompanions = ['aichat', 'storymap'];
 
 function isPanelOpen(panelKey) {
@@ -2117,6 +2118,10 @@ function isPanelOpen(panelKey) {
     if (!panelConfig) return false;
     const panelEl = document.getElementById(panelConfig.panel);
     return !!panelEl && panelEl.style.display !== 'none' && panelEl.style.display !== '';
+}
+
+function updatePanelLayout() {
+    document.body.classList.toggle('info-beside-chat', isPanelOpen('info') && isPanelOpen('aichat'));
 }
 
 function closeAllPanels(exceptKeys) {
@@ -2139,6 +2144,7 @@ function closeAllPanels(exceptKeys) {
             if (relatedEl) relatedEl.style.display = 'none';
         }
     });
+    updatePanelLayout();
 }
 
 function openPanel(panelKey) {
@@ -2170,6 +2176,7 @@ function openPanel(panelKey) {
             relatedEl.style.animation = 'panel-enter 0.3s ease 0.1s';
         }
     }
+    updatePanelLayout();
 }
 
 function togglePanel(panelKey) {
