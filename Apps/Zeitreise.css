@@ -252,6 +252,11 @@
     line-height: 1.25;
 }
 
+/* Platz fuer das Dock unten rechts, das ueber dem Infofeld liegt */
+#entityInfo:has(.zr-titel) {
+    padding-bottom: 110px;
+}
+
 #entityInfo h4 {
     margin: 16px 0 6px;
     font-size: 14px;
@@ -328,7 +333,7 @@
         left: 12px;
         top: 152px;
         width: min(calc(100vw - 24px), 380px);
-        max-height: calc(100dvh - 248px);
+        max-height: calc(100dvh - 268px);
     }
 
     #zrTrennlinie span {
