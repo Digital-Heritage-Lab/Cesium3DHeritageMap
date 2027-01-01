@@ -187,6 +187,110 @@ test.describe("3D Heritage Map app", () => {
     });
   }
 
+  for (const [width, height] of [
+    [1920, 1080],
+    [1400, 800],
+    [960, 540],
+    [800, 600],
+    [768, 1024],
+    [390, 844],
+    [375, 667],
+  ]) {
+    test(`long info panel keeps the buttons free at ${width}x${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+
+      const problems = () =>
+        page.evaluate(() => {
+          const rect = (selector) =>
+            document.querySelector(selector).getBoundingClientRect();
+          const buttons = {
+            "GeoAI and info": rect("#uiDockRight"),
+            search: rect(".cesium-viewer-geocoderContainer"),
+            home: rect(".cesium-home-button"),
+            // "Support the project" button that digitalheritagelab.com shows
+            // on top of the embedded app.
+            support: {
+              left: window.innerWidth - 352,
+              right: window.innerWidth - 150,
+              top: window.innerHeight - 52,
+              bottom: window.innerHeight - 12,
+            },
+          };
+          const found = [];
+          for (const id of ["infoBox", "aiChatPanel"]) {
+            // A closed panel has an empty box and covers nothing.
+            const panel = document.getElementById(id)?.getBoundingClientRect();
+            if (!panel?.width) {
+              continue;
+            }
+            for (const [name, box] of Object.entries(buttons)) {
+              if (
+                panel.left < box.right &&
+                box.left < panel.right &&
+                panel.top < box.bottom &&
+                box.top < panel.bottom
+              ) {
+                found.push(`${id} covers ${name}`);
+              }
+            }
+          }
+          return found;
+        });
+      const fillInfoPanel = () =>
+        page.evaluate(() => {
+          const block = document.createElement("div");
+          block.style.height = "3000px";
+          document.getElementById("entityInfo").replaceChildren(block);
+        });
+
+      await page.locator("#openInfoBox").click();
+      await fillInfoPanel();
+      // Poll, because the panel moves while its opening animation runs.
+      await expect.poll(problems).toEqual([]);
+
+      await sendChatMessage(page, "show me 0690");
+      await expectMonumentInfo(page, "0690", "Jan Wellem");
+      await fillInfoPanel();
+      await expect.poll(problems).toEqual([]);
+    });
+  }
+
+  for (const [panel, openButton] of [
+    ["infoBox", "openInfoBox"],
+    ["aiChatPanel", "toggleAiChat"],
+  ]) {
+    test(`search suggestions can be clicked with ${panel} open`, async ({
+      page,
+    }) => {
+      await page.route("**/v1/geocode/autocomplete*", (route) =>
+        route.fulfill({
+          json: {
+            type: "FeatureCollection",
+            features: [1, 2, 3, 4, 5].map((number) => ({
+              type: "Feature",
+              bbox: [6.95, 50.93, 6.97, 50.95],
+              geometry: { type: "Point", coordinates: [6.96, 50.94] },
+              properties: { label: `Place ${number}` },
+            })),
+          },
+        })
+      );
+
+      await page.locator(`#${openButton}`).click();
+      await expect(page.locator(`#${panel}`)).toBeVisible();
+
+      const input = page.locator(".cesium-geocoder-input");
+      await page.locator(".cesium-geocoder-searchButton").click();
+      await input.pressSequentially("Place");
+      await page
+        .locator(".search-results li", { hasText: "Place 5" })
+        .click({ timeout: 10000 });
+      await expect(input).toHaveValue("Place 5");
+    });
+  }
+
   test("offline chat finds the cathedral from the greeting example", async ({
     page,
   }) => {

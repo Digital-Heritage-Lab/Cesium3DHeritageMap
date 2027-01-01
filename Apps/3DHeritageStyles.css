@@ -101,6 +101,11 @@ body,
     overflow: hidden;
 }
 
+/* Search suggestions open on top of the info panel and the AI chat */
+.cesium-viewer-toolbar {
+    z-index: 2100;
+}
+
 body {
     font-family: var(--font-ui);
     color: var(--text-primary);
@@ -453,13 +458,16 @@ body {
 /* ========== INFO BOX ========== */
 #infoBox {
     position: absolute;
-    top: var(--spacing-lg);
+    /* Starts below the search and home buttons of the map */
+    top: 52px;
     right: var(--spacing-lg);
-    width: min(400px, 92vw);
+    width: min(450px, 92vw);
+    box-sizing: border-box;
     padding: var(--spacing-xl);
     display: none;
     z-index: 900;
-    max-height: calc(100vh - 100px);
+    /* Ends above the dock at the bottom right, like the AI chat */
+    max-height: calc(100vh - 52px - 156px);
     overflow-y: auto;
 }
 
@@ -928,8 +936,7 @@ body {
         right: var(--spacing-lg);
         top: 152px;
         width: min(calc(100vw - 24px), 380px);
-        box-sizing: border-box;
-        max-height: calc(100dvh - 248px);
+        max-height: calc(100dvh - 272px);
     }
 }
 
