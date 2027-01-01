@@ -1,0 +1,343 @@
+/* Zeitreise-Panel, Trennlinie und Infofeld (Zeitreise.js) */
+#zeitreiseBox {
+    position: absolute;
+    top: var(--spacing-lg);
+    left: calc(var(--spacing-lg) + var(--dock-width) + 12px);
+    width: min(340px, 90vw);
+    max-height: calc(100vh - 64px);
+    padding: 18px;
+    box-sizing: border-box;
+    display: none;
+    z-index: 900;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#zeitreiseBox h3 {
+    margin: 18px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#zeitreiseBox a,
+#entityInfo a {
+    color: #8aeee0;
+}
+
+#zrEpochen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+#zrEpochen button {
+    min-height: 48px;
+    padding: 4px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font: 600 14px/1.25 var(--font-ui);
+    cursor: pointer;
+}
+
+#zrEpochen button small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+#zrEpochen button[data-zeit="heute"] {
+    grid-column: 1 / -1;
+    min-height: 40px;
+}
+
+#zrEpochen button:hover {
+    border-color: #8aeee0;
+}
+
+#zrEpochen button[aria-pressed="true"] {
+    background: #193c40;
+    border-color: #63dfce;
+    color: #8aeee0;
+}
+
+#zrText {
+    margin: 12px 0 0;
+    color: var(--text-secondary);
+}
+
+#zrStatus {
+    margin: 8px 0 0;
+    color: #8aeee0;
+}
+
+#zrStatus.fehler {
+    color: #ffb4a6;
+}
+
+#zrStatus:empty {
+    display: none;
+}
+
+.zr-schalter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    cursor: pointer;
+}
+
+.zr-schalter input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #00b8aa;
+}
+
+.zr-feld {
+    display: block;
+    margin: 4px 0 8px;
+}
+
+.zr-feld[hidden] {
+    display: none;
+}
+
+.zr-feld span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.zr-feld select {
+    width: 100%;
+    height: 42px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font: 500 14px var(--font-ui);
+}
+
+.zr-feld input[type="range"] {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: #00b8aa;
+}
+
+#zeitreiseBox details {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+#zeitreiseBox summary {
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+#zeitreiseBox details p {
+    margin: 0 0 8px;
+}
+
+#closeZeitreiseBox {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#closeZeitreiseBox:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
+#zeitreiseBox :focus-visible,
+#zrGriff:focus-visible {
+    outline: 2px solid #8aeee0;
+    outline-offset: 2px;
+}
+
+/* Punkt am Dock-Knopf, solange eine Epoche aktiv ist */
+#openZeitreiseBox.zr-aktiv svg {
+    color: #63dfce;
+}
+
+/* ---------- Trennlinie ---------- */
+#zrTrennlinie {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    border-left: 2px solid white;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+    z-index: 700;
+    pointer-events: none;
+}
+
+#zrTrennlinie[hidden] {
+    display: none;
+}
+
+#zrTrennlinie span {
+    position: absolute;
+    bottom: 44px;
+    max-width: 30vw;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(10, 18, 30, 0.92);
+    color: white;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#zrNameLinks {
+    right: 12px;
+}
+
+#zrNameRechts {
+    left: 12px;
+}
+
+#zrGriff {
+    position: absolute;
+    top: 50%;
+    left: -23px;
+    width: 44px;
+    height: 44px;
+    box-sizing: border-box;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #193c40;
+    color: white;
+    display: grid;
+    place-items: center;
+    cursor: ew-resize;
+    touch-action: none;
+    pointer-events: auto;
+}
+
+#zrGriff::before {
+    content: "↔";
+    font-size: 20px;
+}
+
+/* ---------- Infofeld ---------- */
+#entityInfo .zr-art {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+#entityInfo .zr-titel {
+    margin: 2px 0 12px;
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+/* Platz fuer das Dock unten rechts, das ueber dem Infofeld liegt */
+#entityInfo:has(.zr-titel) {
+    padding-bottom: 110px;
+}
+
+#entityInfo h4 {
+    margin: 16px 0 6px;
+    font-size: 14px;
+}
+
+#entityInfo blockquote {
+    margin: 0;
+    font-style: italic;
+    white-space: pre-line;
+}
+
+.zr-fassade {
+    margin: 0 0 12px;
+}
+
+.zr-fassade img {
+    display: block;
+    max-width: 100%;
+    height: 240px;
+    margin: 0 auto 6px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.zr-fassade figcaption,
+#entityInfo .zr-klein {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.zr-beleg {
+    margin: 0;
+    font-size: 13px;
+}
+
+.zr-beleg dt {
+    font-weight: 600;
+}
+
+.zr-beleg dd {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 8px;
+    color: var(--text-secondary);
+}
+
+.zr-beleg b {
+    flex: 0 0 20px;
+    height: 20px;
+    border-radius: 4px;
+    color: #10151f;
+    line-height: 20px;
+    text-align: center;
+}
+
+.zr-beleg .st-A {
+    background: #7fb4dc;
+}
+
+.zr-beleg .st-B {
+    background: #79b7a5;
+}
+
+.zr-beleg .st-C {
+    background: #f0c35a;
+}
+
+.zr-beleg .st-D {
+    background: #ea8468;
+}
+
+@media (max-width: 768px) {
+    #zeitreiseBox {
+        left: 12px;
+        top: 152px;
+        width: min(calc(100vw - 24px), 380px);
+        max-height: calc(100dvh - 268px);
+    }
+
+    #zrTrennlinie span {
+        bottom: 120px;
+        max-width: 40vw;
+    }
+}
