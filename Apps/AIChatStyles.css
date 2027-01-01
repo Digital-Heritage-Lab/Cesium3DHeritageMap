@@ -406,8 +406,8 @@
         left: var(--info-left);
         right: auto;
         width: min(400px, calc(var(--panels-width) - var(--chat-width)));
-        max-height: calc(100vh - 112px);
-        box-sizing: border-box;
+        /* Leaves room for the support button of the embedding page */
+        max-height: calc(100vh - 80px - 60px);
     }
 }
 

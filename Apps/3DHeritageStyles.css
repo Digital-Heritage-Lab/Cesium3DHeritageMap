@@ -455,11 +455,13 @@ body {
     position: absolute;
     top: var(--spacing-lg);
     right: var(--spacing-lg);
-    width: min(400px, 92vw);
+    width: min(450px, 92vw);
+    box-sizing: border-box;
     padding: var(--spacing-xl);
     display: none;
     z-index: 900;
-    max-height: calc(100vh - 100px);
+    /* Ends above the dock at the bottom right, like the AI chat */
+    max-height: calc(100vh - var(--spacing-lg) - 156px);
     overflow-y: auto;
 }
 
@@ -928,8 +930,7 @@ body {
         right: var(--spacing-lg);
         top: 152px;
         width: min(calc(100vw - 24px), 380px);
-        box-sizing: border-box;
-        max-height: calc(100dvh - 248px);
+        max-height: calc(100dvh - 272px);
     }
 }
 

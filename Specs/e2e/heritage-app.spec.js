@@ -187,6 +187,71 @@ test.describe("3D Heritage Map app", () => {
     });
   }
 
+  for (const [width, height] of [
+    [1920, 1080],
+    [1400, 800],
+    [960, 540],
+    [800, 600],
+    [768, 1024],
+    [390, 844],
+    [375, 667],
+  ]) {
+    test(`long info panel ends above the buttons at ${width}x${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+
+      const problems = () =>
+        page.evaluate(() => {
+          const info = document
+            .getElementById("infoBox")
+            .getBoundingClientRect();
+          const covers = (box) =>
+            info.left < box.right &&
+            box.left < info.right &&
+            info.top < box.bottom &&
+            box.top < info.bottom;
+          const found = [];
+          if (
+            covers(
+              document.getElementById("uiDockRight").getBoundingClientRect()
+            )
+          ) {
+            found.push("uiDockRight");
+          }
+          // "Support the project" button that digitalheritagelab.com shows on
+          // top of the embedded app.
+          if (
+            covers({
+              left: window.innerWidth - 352,
+              right: window.innerWidth - 150,
+              top: window.innerHeight - 52,
+              bottom: window.innerHeight - 12,
+            })
+          ) {
+            found.push("support button");
+          }
+          return found;
+        });
+      const fillInfoPanel = () =>
+        page.evaluate(() => {
+          const block = document.createElement("div");
+          block.style.height = "3000px";
+          document.getElementById("entityInfo").replaceChildren(block);
+        });
+
+      await page.locator("#openInfoBox").click();
+      await fillInfoPanel();
+      // Poll, because the panel moves while its opening animation runs.
+      await expect.poll(problems).toEqual([]);
+
+      await sendChatMessage(page, "show me 0690");
+      await expectMonumentInfo(page, "0690", "Jan Wellem");
+      await fillInfoPanel();
+      await expect.poll(problems).toEqual([]);
+    });
+  }
+
   test("offline chat finds the cathedral from the greeting example", async ({
     page,
   }) => {
