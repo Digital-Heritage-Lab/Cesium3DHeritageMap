@@ -138,6 +138,12 @@ const cologneView = {
 };
 
 let viewer = null;
+// The building toggles start loading before the viewer exists, so a tileset can
+// be ready first. It must wait for this before it is added to the scene.
+let resolveViewerReady;
+const viewerReady = new Promise((resolve) => {
+    resolveViewerReady = resolve;
+});
 let currentBaseLayer = null;
 let currentBaseMapId = null;
 let currentImageryBaseMapId = null;
@@ -781,21 +787,21 @@ async function loadOsmBuildings() {
     }
 
     osmBuildingsTilesetPromise = (async () => {
-        if (Cesium.createOsmBuildingsAsync) {
-            osmBuildingsTileset = await Cesium.createOsmBuildingsAsync();
-        } else {
-            osmBuildingsTileset = Cesium.createOsmBuildings();
-        }
+        const tileset = Cesium.createOsmBuildingsAsync
+            ? await Cesium.createOsmBuildingsAsync()
+            : Cesium.createOsmBuildings();
 
-        if (osmBuildingsTileset) {
-            osmBuildingsTileset.style = new Cesium.Cesium3DTileStyle({
+        if (tileset) {
+            tileset.style = new Cesium.Cesium3DTileStyle({
                 color: "color('gray')"
             });
-            osmBuildingsTileset.show = false;
-            viewer.scene.primitives.add(osmBuildingsTileset);
+            tileset.show = false;
+            await viewerReady;
+            viewer.scene.primitives.add(tileset);
+            osmBuildingsTileset = tileset;
         }
 
-        return osmBuildingsTileset;
+        return tileset;
     })()
         .catch((e) => {
             console.warn('Error loading OSM Buildings:', e);
@@ -820,6 +826,7 @@ async function loadLod2Tileset(assetId, accessToken, label) {
                 color: "color('gray')"
             });
             tileset.show = false;
+            await viewerReady;
             viewer.scene.primitives.add(tileset);
         }
 
@@ -1895,6 +1902,7 @@ async function initViewer() {
     }
 
     viewer = new Cesium.Viewer("cesiumContainer", viewerOptions);
+    resolveViewerReady();
     setupImageryFallbackForLayer(viewer, baseLayer);
     currentBaseLayer = baseLayer;
     setupBaseMapControls(viewer, baseLayer);
