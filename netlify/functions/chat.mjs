@@ -8,15 +8,13 @@
 //
 // server.js uses serveChat() from this file for local development.
 
-const DEFAULT_MODEL = "meta-llama/llama-3.3-70b-instruct:free";
+const DEFAULT_MODEL = "z-ai/glm-5.3:free";
 // Free models are often rate-limited upstream; when the primary model fails
 // with a retryable error, the proxy tries these in order. Free slugs rotate —
 // check https://openrouter.ai/api/v1/models (ids ending in ":free") when all
 // of them start returning 404.
 const FALLBACK_MODELS = [
-  "openai/gpt-oss-120b:free",
   "google/gemma-4-31b-it:free",
-  "qwen/qwen3-next-80b-a3b-instruct:free",
 ];
 // The client sends up to 12 history messages plus the new one.
 const MAX_MESSAGES = 13;

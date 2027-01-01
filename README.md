@@ -127,7 +127,7 @@ The browser never sees the API key — requests go through `/api/chat`:
 * **Local development**: handled by `server.js`. Put the key in a `.env` file in the repo root (gitignored): `OPENROUTER_API_KEY=sk-or-v1-...`
 * **Netlify production**: handled by `netlify/functions/chat.mjs`. Set `OPENROUTER_API_KEY` under *Site configuration → Environment variables*, then redeploy.
 
-Optional: `OPENROUTER_MODEL` overrides the chat model (default: `meta-llama/llama-3.3-70b-instruct:free`). Free-tier models are rate-limited by OpenRouter; if the LLM is unreachable, the chat automatically falls back to offline commands.
+Optional: `OPENROUTER_MODEL` overrides the chat model (default: `z-ai/glm-5.3:free`). Free-tier models are rate-limited by OpenRouter; if the LLM is unreachable, the chat automatically falls back to offline commands.
 
 ---
 
