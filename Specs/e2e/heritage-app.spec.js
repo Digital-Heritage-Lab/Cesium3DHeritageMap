@@ -97,6 +97,71 @@ test.describe("3D Heritage Map app", () => {
     });
   }
 
+  for (const [width, height] of [
+    [1920, 1080],
+    [1400, 800],
+    [960, 540],
+    [800, 600],
+    [768, 1024],
+    [390, 844],
+    [375, 667],
+  ]) {
+    test(`chat and info panel do not overlap at ${width}x${height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await sendChatMessage(page, "show me 0690");
+      await expectMonumentInfo(page, "0690", "Jan Wellem");
+
+      const overlapping = () =>
+        page.evaluate(() => {
+          const rect = (id) =>
+            document.getElementById(id).getBoundingClientRect();
+          const overlaps = (a, b) =>
+            a.left < b.right &&
+            b.left < a.right &&
+            a.top < b.bottom &&
+            b.top < a.bottom;
+          const info = rect("infoBox");
+          const chat = rect("aiChatPanel");
+          const problems = [];
+          if (overlaps(info, chat)) {
+            problems.push("infoBox/aiChatPanel");
+          }
+          if (overlaps(info, rect("mapTitle"))) {
+            problems.push("infoBox/mapTitle");
+          }
+          for (const id of ["uiDockLeft", "uiDockRight"]) {
+            if (overlaps(info, rect(id))) {
+              problems.push(`infoBox/${id}`);
+            }
+            if (overlaps(chat, rect(id))) {
+              problems.push(`aiChatPanel/${id}`);
+            }
+          }
+          for (const [id, box] of Object.entries({ info, chat })) {
+            if (
+              box.left < 0 ||
+              box.top < 0 ||
+              box.right > window.innerWidth ||
+              box.bottom > window.innerHeight
+            ) {
+              problems.push(`${id} outside the window`);
+            }
+          }
+          return problems;
+        });
+      // Poll, because the panels move while their opening animation runs.
+      await expect.poll(overlapping).toEqual([]);
+      await expect(page.locator("#aiChatInput")).toBeInViewport({ ratio: 1 });
+
+      // Without the chat the info panel returns to its usual place.
+      await page.locator("#closeAiChatPanel").click();
+      await page.locator("#openInfoBox").click();
+      await expect(page.locator("body")).not.toHaveClass(/info-beside-chat/);
+    });
+  }
+
   test("offline chat finds the cathedral from the greeting example", async ({
     page,
   }) => {

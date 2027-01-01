@@ -383,3 +383,51 @@
         padding: 8px 10px;
     }
 }
+
+/* ========== INFO PANEL NEXT TO THE CHAT ========== */
+/* The body class is set while both panels are open (updatePanelLayout). */
+
+/* Wide windows: info panel next to the left dock, chat stays on the right. */
+@media (min-width: 769px) {
+    body.info-beside-chat {
+        --info-left: calc(var(--spacing-lg) + var(--dock-width) + 12px);
+        /* Window width without left dock, gap between the panels, right margin */
+        --panels-width: calc(100vw - var(--info-left) - 12px - 20px);
+        --chat-width: min(380px, calc(var(--panels-width) / 2));
+    }
+
+    body.info-beside-chat #aiChatPanel {
+        width: var(--chat-width);
+    }
+
+    body.info-beside-chat #infoBox {
+        /* Below the map title */
+        top: 80px;
+        left: var(--info-left);
+        right: auto;
+        width: min(400px, calc(var(--panels-width) - var(--chat-width)));
+        max-height: calc(100vh - 112px);
+        box-sizing: border-box;
+    }
+}
+
+/* Narrow windows: info panel above the chat, both share the free height. */
+@media (max-width: 768px) {
+    body.info-beside-chat {
+        /* Window height without top dock, bottom dock and gap */
+        --panels-height: calc(100dvh - 152px - 120px - 12px);
+    }
+
+    body.info-beside-chat #infoBox {
+        max-height: calc(var(--panels-height) * 0.45);
+    }
+
+    body.info-beside-chat #aiChatPanel {
+        height: calc(var(--panels-height) * 0.55);
+    }
+
+    /* Leave the little height there is to the conversation. */
+    body.info-beside-chat #aiQuickActions {
+        display: none;
+    }
+}
