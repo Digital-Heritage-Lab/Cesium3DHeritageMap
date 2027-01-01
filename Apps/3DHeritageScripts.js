@@ -328,6 +328,16 @@ async function createBaseLayer() {
     return Cesium.ImageryLayer.fromProviderAsync(fallbackProvider);
 }
 
+// Replaces the base map but keeps the historical map layers of Zeitreise.js.
+function removeBaseImageryLayers(viewerInstance) {
+    const layers = viewerInstance.imageryLayers;
+    for (let i = layers.length - 1; i >= 0; i--) {
+        if (!layers.get(i).zeitreise) {
+            layers.remove(layers.get(i), true);
+        }
+    }
+}
+
 function setupImageryFallback(viewerInstance, imageryProvider, fallbackFactory) {
     if (!imageryProvider || !imageryProvider.errorEvent || !fallbackFactory) {
         return;
@@ -348,8 +358,8 @@ function setupImageryFallback(viewerInstance, imageryProvider, fallbackFactory) 
                 if (!fallbackProvider) {
                     return;
                 }
-                viewerInstance.imageryLayers.removeAll();
-                viewerInstance.imageryLayers.addImageryProvider(fallbackProvider);
+                removeBaseImageryLayers(viewerInstance);
+                viewerInstance.imageryLayers.addImageryProvider(fallbackProvider, 0);
             })
             .catch((error) => {
                 console.warn('Imagery fallback failed.', error);
@@ -654,6 +664,10 @@ async function setGooglePhotorealisticEnabled(enabled, options = {}) {
         return true;
     }
 
+    // Google's 3D city hides the globe and with it the historical layers.
+    if (window.Zeitreise) {
+        window.Zeitreise.beenden();
+    }
     setBaseMapNoteText(options.noteElement, options.loadingMessage || '');
     setCurrentImageryLayerVisible(false);
     if (viewer.scene) {
@@ -986,7 +1000,7 @@ async function setBaseLayerById(viewerInstance, baseMapId, noteElement, selectEl
             return;
         }
 
-        viewerInstance.imageryLayers.removeAll();
+        removeBaseImageryLayers(viewerInstance);
         viewerInstance.imageryLayers.add(layer, 0);
         currentBaseLayer = layer;
         currentImageryBaseMapId = resolvedId;
@@ -1374,7 +1388,9 @@ function focusEntityMarker(entity, duration) {
  */
 function updateEntities(radioId) {
     const showTilesets = radioId === 'viewer3d' || (showTilesetsWithAllMarkers && radioId === 'allMarkers');
-    setTilesetsVisible(showTilesets);
+    // Today's 3D scans would stand in the middle of the 1850 city model.
+    const show1850 = Boolean(window.Zeitreise && window.Zeitreise.zustand.stadt1850);
+    setTilesetsVisible(showTilesets && !show1850);
 
 
 
@@ -1950,6 +1966,9 @@ async function initViewer() {
             clearSelectedMarker();
             return;
         }
+        if (window.Zeitreise && window.Zeitreise.klick(pickedObject, movement.position)) {
+            return;
+        }
 
         const pickedId = pickedObject.id || (pickedObject.primitive && pickedObject.primitive.id);
         if (pickedId && pickedId.heritageCluster) {
@@ -1968,7 +1987,7 @@ async function initViewer() {
     // Move the camera to the marker on double-click
     viewer.screenSpaceEventHandler.setInputAction(function onDoubleClick(movement) {
         const pickedObject = viewer.scene.pick(movement.position);
-        if (!Cesium.defined(pickedObject)) {
+        if (!Cesium.defined(pickedObject) || (window.Zeitreise && window.Zeitreise.klick(pickedObject, movement.position))) {
             return;
         }
 
@@ -1982,6 +2001,10 @@ async function initViewer() {
             focusEntityMarker(pickedId, 1.8);
         }
     }, Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK);
+
+    if (window.Zeitreise) {
+        void window.Zeitreise.init(viewer);
+    }
 }
 
 /**
@@ -2103,15 +2126,17 @@ const panels = {
     options: { panel: 'optionsBox', button: 'openOptionsBox' },
     storymap: { panel: 'storyMapBox', button: 'openStoryMapBox' },
     basemap: { panel: 'baseMapBox', button: 'openBaseMapBox' },
+    zeitreise: { panel: 'zeitreiseBox', button: 'openZeitreiseBox' },
     info: { panel: 'infoBox', button: 'openInfoBox' },
     aichat: { panel: 'aiChatPanel', button: 'toggleAiChat' }
 };
 
-// The info panel may stay open next to the AI chat and the story map (left
-// side): monument details triggered from those panels must not close the panel
-// the user is working in. Next to the chat, which shares the right side with
-// it, the info panel moves (see .info-beside-chat in AIChatStyles.css).
-const infoPanelCompanions = ['aichat', 'storymap'];
+// The info panel may stay open next to the AI chat and the story map or time
+// travel panel (left side): monument details triggered from those panels must
+// not close the panel the user is working in. Next to the chat, which shares
+// the right side with it, the info panel moves (see .info-beside-chat in
+// AIChatStyles.css).
+const infoPanelCompanions = ['aichat', 'storymap', 'zeitreise'];
 
 function isPanelOpen(panelKey) {
     const panelConfig = panels[panelKey];
@@ -2211,6 +2236,16 @@ document.getElementById('openBaseMapBox').onclick = () => {
 document.getElementById('closeBaseMapBox').onclick = () => {
     closeAllPanels();
 };
+
+if (window.Zeitreise) {
+    document.getElementById('openZeitreiseBox').onclick = () => {
+        togglePanel('zeitreise');
+    };
+
+    document.getElementById('closeZeitreiseBox').onclick = () => {
+        closeAllPanels();
+    };
+}
 
 document.getElementById('openInfoBox').onclick = () => {
     togglePanel('info');
