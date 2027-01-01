@@ -10,6 +10,7 @@ const runtimeFileSourceDirs = ["Apps"];
 const runtimeDirectories = [
     "Apps/Data",
     "Apps/Images",
+    "Apps/Zeitreise",
     "Build/Cesium",
     "DBApp"
 ];
@@ -17,6 +18,7 @@ const runtimeDirectories = [
 const requiredArtifacts = [
     "Apps/3DHeritageMapApp.html",
     "Apps/3DHeritageScripts.js",
+    "Apps/Zeitreise/koeln-1850.glb",
     "Build/Cesium/Cesium.js"
 ];
 

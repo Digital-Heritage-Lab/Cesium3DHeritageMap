@@ -15,6 +15,7 @@
     <link href="../Build/Cesium/Widgets/widgets.css" rel="stylesheet">
     <link href="3DHeritageStyles.css" rel="stylesheet">
     <link href="AIChatStyles.css" rel="stylesheet">
+    <link href="Zeitreise.css" rel="stylesheet">
 </head>
 
 <body>
@@ -101,6 +102,44 @@
         <button id="closeBaseMapBox" aria-label="Close basemap options">×</button>
     </div>
 
+    <!-- Zeitreise: 3D-Modelle und historische Karten (Zeitreise.js) -->
+    <div id="zeitreiseBox" class="panel">
+        <h2>Zeitreise Köln</h2>
+        <div id="zrEpochen" role="group" aria-label="Epoche">
+            <button type="button" data-zeit="roemisch" aria-pressed="false">Römisch<small>um 90, 3D</small></button>
+            <button type="button" data-zeit="1600" aria-pressed="false">1600<small>Karte</small></button>
+            <button type="button" data-zeit="1752" aria-pressed="false">1752<small>Karte</small></button>
+            <button type="button" data-zeit="1850" aria-pressed="false">1850<small>3D + Karte</small></button>
+            <button type="button" data-zeit="1898" aria-pressed="false">1898<small>Karte</small></button>
+            <button type="button" data-zeit="1945" aria-pressed="false">1945<small>Karte</small></button>
+            <button type="button" data-zeit="heute" aria-pressed="true">Heute</button>
+        </div>
+        <p id="zrText"></p>
+        <p id="zrStatus" role="status"></p>
+
+        <h3>3D-Ebenen</h3>
+        <label class="zr-schalter"><input type="checkbox" id="zrStadt1850"><span>Köln im 19. Jahrhundert</span></label>
+        <label class="zr-schalter"><input type="checkbox" id="zrRoemisch"><span>Römisches Köln</span></label>
+
+        <h3>Historische Karten</h3>
+        <label class="zr-feld"><span id="zrLinksName">Karte</span><select id="zrKarteLinks"></select></label>
+        <label class="zr-schalter"><input type="checkbox" id="zrVergleich"><span>Zwei Karten vergleichen</span></label>
+        <label class="zr-feld" id="zrRechtsZeile" hidden><span>Rechts der Linie</span><select id="zrKarteRechts"></select></label>
+        <label class="zr-feld"><span>Deckkraft</span><input type="range" id="zrDeckkraft" min="10" max="100" value="90"></label>
+
+        <details>
+            <summary>Quellen</summary>
+            <p>3D-Modell um 1850: <a href="https://github.com/ErtanOz/Cologne-1850-Kreuter-Map" target="_blank" rel="noopener">Heumarkt 1850</a>, Team digitalheritagelab.com, nach Franz Kreuter (© Historisches Archiv der Stadt Köln, P 337-1, -30, -102) und dem Modell von <a href="https://doi.org/10.18716/dch/a.00000048" target="_blank" rel="noopener">Lukas Lammers, 2023</a>. Außerhalb von Heumarkt und Altem Markt ist die Stadt vereinfacht.</p>
+            <p>Karten: <a href="https://www.geoportal.de/info/763fcdbf-c3e3-4a65-a722-82aaeb12f428" target="_blank" rel="noopener">Stadt Köln, Historische Stadtkarten (WMS)</a>.</p>
+            <p>Römische Stadtmauer und Straßen: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), Maße nach Wikipedia. Lücken sind geradlinig ergänzt.</p>
+        </details>
+        <button id="closeZeitreiseBox" aria-label="Zeitreise schließen">×</button>
+    </div>
+    <div id="zrTrennlinie" hidden>
+        <span id="zrNameLinks"></span><span id="zrNameRechts"></span>
+        <div id="zrGriff" role="slider" tabindex="0" aria-label="Trennlinie des Kartenvergleichs" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+    </div>
+
     <!-- Primary controls -->
     <div id="uiDockLeft" class="ui-dock">
         <button id="openOptionsBox" class="ui-button" aria-label="Filter Options" aria-controls="optionsBox" aria-expanded="false">
@@ -122,6 +161,12 @@
                 <path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" />
             </svg>
             <span>Basemap</span>
+        </button>
+        <button id="openZeitreiseBox" class="ui-button" aria-label="Zeitreise Köln" aria-controls="zeitreiseBox" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3.5 2" />
+            </svg>
+            <span>Zeitreise</span>
         </button>
         <a href="../DBApp/dbapp.html" id="dataBaseButton" class="ui-button" aria-label="Datenbank öffnen">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -191,6 +236,7 @@
         </button>
     </div>
     <script src="AIChatBot.js"></script>
+    <script src="Zeitreise.js"></script>
     <script src="3DHeritageScripts.js"></script>
 </body>
 
