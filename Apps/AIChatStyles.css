@@ -6,7 +6,8 @@
     width: 380px;
     height: 550px;
     max-width: calc(100vw - 40px);
-    max-height: calc(100vh - 176px);
+    /* Ends below the search and home buttons of the map */
+    max-height: calc(100vh - 52px - 156px);
     display: flex;
     flex-direction: column;
     z-index: 2000;
