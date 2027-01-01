@@ -8,7 +8,7 @@
 
 https://digitalheritagelab.com/denkmal-4d-cologne-cesiumed/
 
-https://cologne-3d-denkmal.netlify.app/apps/3dheritagemapapp
+https://frolicking-chebakia-77eeb9.netlify.app/
 
 ## Overview
 
