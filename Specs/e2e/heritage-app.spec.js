@@ -105,4 +105,22 @@ test.describe("3D Heritage Map app", () => {
       "Flying to Cologne Cathedral."
     );
   });
+
+  test("LLM chat sends no system prompt and runs the returned action", async ({
+    page,
+  }) => {
+    let sent;
+    await page.route("**/api/chat", (route) => {
+      sent = route.request().postDataJSON();
+      return route.fulfill({
+        json: {
+          reply:
+            'Hier ist er.\n<action>{"type":"focus_monument","number":"0690"}</action>',
+        },
+      });
+    });
+    await sendChatMessage(page, "Zeig mir Jan Wellem");
+    await expectMonumentInfo(page, "0690", "Jan Wellem");
+    expect(sent.messages.map((message) => message.role)).toEqual(["user"]);
+  });
 });

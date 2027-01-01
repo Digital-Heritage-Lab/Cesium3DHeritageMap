@@ -370,36 +370,6 @@ class HeritageAIChat {
 
     // --- LLM chat mode (via /api/chat proxy, see netlify/functions/chat.mjs) ---
 
-    getSystemPrompt() {
-        if (this.systemPrompt) {
-            return this.systemPrompt;
-        }
-
-        this.systemPrompt = [
-            'You are GeoAI, the assistant inside the "Cologne 3D Heritage Map" web app. The app shows protected heritage monuments (Denkmaeler) of Cologne, Germany as markers on a 3D Cesium globe.',
-            '',
-            'Rules:',
-            "- Reply in the user's language (usually German or English).",
-            '- Be brief: one to three short sentences, plain text only (no markdown, no emojis).',
-            '- Monument candidates found by the local database search are listed in the app context of the latest user message. Prefer them and use their exact number. Never invent monuments or numbers.',
-            '- When the user wants something to happen on the map, append exactly one action line as the LAST line of your reply.',
-            '',
-            'Action line format and available actions:',
-            '<action>{"type":"focus_monument","number":"<denkmallistennummer>"}</action> - fly to and select a monument from the candidates',
-            '<action>{"type":"geocode","query":"Deutzer Bruecke, Koeln"}</action> - precisely locate and fly to a named place, building, bridge, street or address that is NOT in the monument candidates; always append ", Koeln" for places in Cologne',
-            '<action>{"type":"fly_to","longitude":6.9583,"latitude":50.9413,"height":800}</action> - fly to coordinates ONLY when the user explicitly provides them; never guess coordinates from memory, use geocode instead',
-            '<action>{"type":"set_base_map","id":"..."}</action> - id is one of: ion-aerial-labels (aerial with labels), ion-aerial (aerial), google-photorealistic (photorealistic 3D city), osm (street map), basemap-libre (light map)',
-            '<action>{"type":"set_filter","id":"..."}</action> - which markers are shown; id is one of: viewer3d (monuments with 3D tilesets in this app), 3dmodel (external 3D models), photo (with photos), wikipedia (with Wikipedia articles), filter_openstreetmap (with OpenStreetMap records), allMarkers (all monuments)',
-            '<action>{"type":"toggle_layer","layer":"osm-buildings","visible":true}</action> - layer is "osm-buildings" or "lod2-buildings" (grey 3D building volumes)',
-            '<action>{"type":"set_time","hour":18}</action> - sun position, hour 0-23',
-            '<action>{"type":"start_tour"}</action> - guided tour of three highlights',
-            '',
-            'Use at most one action per reply, omit it for pure questions, and never mention the action syntax to the user.'
-        ].join('\n');
-
-        return this.systemPrompt;
-    }
-
     describeMapState() {
         const parts = [];
         try {
@@ -486,8 +456,8 @@ class HeritageAIChat {
     }
 
     async sendToLlm(text) {
-        const messages = [{ role: 'system', content: this.getSystemPrompt() }];
-        this.conversation.slice(-12).forEach((message) => messages.push(message));
+        // The system prompt is added by the server (see chat.mjs).
+        const messages = this.conversation.slice(-12);
         messages.push({ role: 'user', content: this.buildLlmUserContent(text) });
 
         const response = await fetch('/api/chat', {
