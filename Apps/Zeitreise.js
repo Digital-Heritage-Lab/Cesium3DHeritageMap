@@ -186,6 +186,11 @@ window.Zeitreise = (function () {
     async function orteLaden() {
         if (!orteQuelle) {
             const d = await holen('roemisch.json');
+            // Feste Hoehe statt CLAMP_TO_GROUND: Punkt und Beschriftung ruecken beim Nachladen sonst auseinander
+            const lagen = d.orte.map((o) => Cesium.Cartographic.fromDegrees(o.lon, o.lat));
+            if (viewer.terrainProvider.availability) {
+                await Cesium.sampleTerrainMostDetailed(viewer.terrainProvider, lagen);
+            }
             if (orteQuelle) {
                 return;
             }
@@ -210,17 +215,17 @@ window.Zeitreise = (function () {
                 });
                 e.zeitreise = { titel: s.name, art: 'Römische Straße', text: 'Diese heutige Straße liegt über einer römischen Straße.', url: 'https://de.wikipedia.org/wiki/Colonia_Claudia_Ara_Agrippinensium' };
             });
-            d.orte.forEach((o) => {
+            d.orte.forEach((o, i) => {
                 const e = orteQuelle.entities.add({
-                    position: Cesium.Cartesian3.fromDegrees(o.lon, o.lat),
+                    position: Cesium.Cartesian3.fromDegrees(o.lon, o.lat, lagen[i].height || 0),
                     point: {
                         pixelSize: 13, color: Cesium.Color.fromCssColorString('#c8553d'), outlineColor: Cesium.Color.WHITE, outlineWidth: 2,
-                        heightReference: Cesium.HeightReference.CLAMP_TO_GROUND, disableDepthTestDistance: Number.POSITIVE_INFINITY
+                        disableDepthTestDistance: Number.POSITIVE_INFINITY
                     },
                     label: {
                         text: o.name, font: '600 15px "Segoe UI", Arial, sans-serif', showBackground: true,
                         backgroundColor: Cesium.Color.fromCssColorString('#3a1710').withAlpha(0.88), backgroundPadding: new Cesium.Cartesian2(8, 5),
-                        pixelOffset: new Cesium.Cartesian2(0, o.unten ? 24 : -24), heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+                        pixelOffset: new Cesium.Cartesian2(0, o.unten ? 24 : -24),
                         disableDepthTestDistance: Number.POSITIVE_INFINITY, distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 6000),
                         scaleByDistance: new Cesium.NearFarScalar(500, 1, 4000, 0.75)
                     }
@@ -316,7 +321,16 @@ window.Zeitreise = (function () {
         viewer.clock.currentTime = Cesium.JulianDate.fromIso8601(MITTAG);
     }
 
+    // Das Infofeld soll kein Haus einer Epoche zeigen, die nicht mehr zu sehen ist
+    function infoSchliessen() {
+        if (el('entityInfo').querySelector('.zr-titel')) {
+            showEntityInfo(null);
+            closeAllPanels(infoPanelCompanions);
+        }
+    }
+
     function verlassen(ohneGrundkarte) {
+        infoSchliessen();
         const v = vorher;
         vorher = null;
         haken('lodDataGeobasis', v.lod2);
@@ -422,6 +436,7 @@ window.Zeitreise = (function () {
 
     function epoche(name) {
         const e = EPOCHEN[name] || {};
+        infoSchliessen();
         Object.assign(zustand, { stadt1850: Boolean(e.stadt1850), roemisch: Boolean(e.roemisch), links: e.karte || '', rechts: '', vergleich: false });
         if (e.sicht) {
             fliegen(e.sicht);
