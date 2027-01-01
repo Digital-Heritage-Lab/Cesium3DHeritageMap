@@ -25,7 +25,10 @@ class HeritageAIChat {
         const commands = [
             // --- Search / Locate ---
             {
-                keywords: ['find', 'search', 'locate', 'show me', 'where is'],
+                keywords: [
+                    'find', 'search', 'locate', 'show me', 'where is',
+                    'zeig mir', 'zeige mir', 'finde', 'suche', 'wo ist'
+                ],
                 handler: (text) => this.handleSearchCommand(text),
                 description: 'Searches the monument database and shows the result on the map.'
             },
@@ -876,11 +879,23 @@ class HeritageAIChat {
             'where is',
             'monument',
             'database',
-            'in database'
-        ]).replace(/^the\s+/i, '');
+            'in database',
+            'zeig mir',
+            'zeige mir',
+            'finde',
+            'suche',
+            'wo ist',
+            'bitte',
+            'denkmal'
+        ]).replace(/^(?:the|der|die|das|den|dem)\s+/i, '');
 
         if (!cleanText) {
             return silentOnMiss ? null : "Tell me what you want to find in the monument database.";
+        }
+
+        // The cathedral is not part of the monument database.
+        if (/^(?:(?:kölner )?dom|(?:cologne )?cathedral)[?!.]*$/.test(cleanText)) {
+            return this.handleFlyTo(cleanText);
         }
 
         const monumentMatch = this.findMonumentMatch(cleanText);
