@@ -291,6 +291,37 @@ test.describe("3D Heritage Map app", () => {
     });
   }
 
+  test("loads and shows 3D buildings only on request", async ({ page }) => {
+    // Cesium ion assets: OSM Buildings, LoD2 west and LoD2 east
+    const requested = [];
+    page.on("request", (request) => {
+      const asset = request.url().match(/\/(96188|4382415|4383827)\//);
+      if (asset) {
+        requested.push(asset[1]);
+      }
+    });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("#loadingScreen")).toBeHidden({ timeout: 40000 });
+    const osm = page.locator("#lodData");
+    const lod2 = page.locator("#lodDataGeobasis");
+    await expect(osm).not.toBeChecked();
+    await expect(lod2).not.toBeChecked();
+    await expect(page.locator("label.active", { has: osm })).toHaveCount(0);
+    await expect(page.locator("label.active", { has: lod2 })).toHaveCount(0);
+    await page.waitForTimeout(2000);
+    expect(requested).toEqual([]);
+
+    await page.locator("#openOptionsBox").click();
+    await page.locator('label[data-filter="lodDataGeobasis"]').click();
+    await expect(lod2).toBeChecked();
+    await expect.poll(() => requested).toContain("4382415");
+    expect(requested).toContain("4383827");
+    expect(requested).not.toContain("96188");
+
+    await page.locator('label[data-filter="lodData"]').click();
+    await expect.poll(() => requested).toContain("96188");
+  });
+
   for (const [panel, openButton] of [
     ["infoBox", "openInfoBox"],
     ["aiChatPanel", "toggleAiChat"],
